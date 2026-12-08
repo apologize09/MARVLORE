@@ -26,10 +26,10 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     padding: clamp(64px, 9svh, 96px) 0 0;
   }
   .reference-section {
-    /* Larger ring → larger vertical aperture between the two arcs. */
-    --reference-size: min(118vw, 480px);
-    --reference-lead: max(24px, calc(var(--reference-size) * .18 - 12svh + 24px));
-    --reference-ring-top: 64%;
+    /* Smaller ring so more of each tile stays on-screen; hole still fits stats. */
+    --reference-size: min(96vw, 372px);
+    --reference-lead: max(16px, calc(var(--reference-size) * .14 - 10svh + 18px));
+    --reference-ring-top: 58%;
   }
   .reference-viewport {
     min-height: 0;
@@ -73,17 +73,17 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     z-index: 20;
     width: min(100%, 92%);
     margin: 0 auto;
-    padding: 4px 4px 8px;
+    padding: 2px 4px 6px;
     text-align: center;
   }
   .reference-copy h2 {
     white-space: normal;
-    font-size: clamp(26px, 7vw, 34px);
+    font-size: clamp(24px, 6.4vw, 32px);
   }
   .reference-partner {
-    margin-top: 10px;
-    font-size: 13px;
-    line-height: 1.5;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.45;
   }
   .reference-partner .scroll-reveal:first-child {
     color: #cfcfcf;
@@ -99,22 +99,22 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: min(46vw, 176px);
+    width: min(48vw, 188px);
     margin: 0;
     padding: 0;
     border-radius: 0;
     background: transparent;
     text-align: center;
-    gap: clamp(28px, 5.5svh, 44px);
+    gap: clamp(22px, 4.2svh, 34px);
   }
   .reference-stat {
     margin-top: 0;
   }
   .reference-stat strong {
-    font-size: clamp(30px, 8.2vw, 38px);
+    font-size: clamp(28px, 7.6vw, 36px);
   }
   .reference-stat p {
-    margin-top: 6px;
+    margin-top: 5px;
     font-size: 11px;
     line-height: 1.35;
   }
