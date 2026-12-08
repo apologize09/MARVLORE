@@ -28,8 +28,9 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
   .reference-section {
     /* Smaller ring so more of each tile stays on-screen; hole still fits stats. */
     --reference-size: min(96vw, 372px);
-    --reference-lead: max(16px, calc(var(--reference-size) * .14 - 10svh + 18px));
-    --reference-ring-top: 58%;
+    --reference-lead: max(12px, calc(var(--reference-size) * .1 - 8svh + 12px));
+    /* Pull the ring up so the intro–ring gap isn’t a dead band. */
+    --reference-ring-top: 48%;
   }
   .reference-viewport {
     min-height: 0;
@@ -73,7 +74,7 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     z-index: 20;
     width: min(100%, 92%);
     margin: 0 auto;
-    padding: 2px 4px 6px;
+    padding: 0 4px 4px;
     text-align: center;
   }
   .reference-copy h2 {
