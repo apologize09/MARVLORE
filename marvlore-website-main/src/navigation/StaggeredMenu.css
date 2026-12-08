@@ -397,3 +397,32 @@ html.work-detail-open #site-navigation,html.project-gallery-open #site-navigatio
 @media(min-width:761px) and (max-height:760px){.marvlore-menu .staggered-menu-panel{padding-top:94px;padding-bottom:24px;}.marvlore-menu .sm-panel-item{padding-top:8px;padding-bottom:10px;font-size:29px;}.marvlore-menu .sm-panel-list[data-numbering] .sm-panel-item::after{top:15px;}.marvlore-menu .sm-socials{padding-top:12px;}}
 @media(prefers-reduced-motion:reduce){.marvlore-menu *{transition:none!important;}}
 .marvlore-menu .staggered-menu-panel,.marvlore-menu .sm-prelayers{left:auto;right:0;}
+
+/* Mobile: override desktop min-width:430 so the panel fits ≤760 viewports. */
+@media (max-width: 760px) {
+  .marvlore-menu .staggered-menu-panel,
+  .marvlore-menu .sm-prelayers {
+    width: 100%;
+    min-width: 0;
+    left: 0;
+    right: 0;
+  }
+  .marvlore-menu .staggered-menu-panel {
+    border-left: 0;
+    padding: 96px clamp(20px, 5vw, 32px) 28px;
+  }
+  .marvlore-menu .staggered-menu-header {
+    padding-inline: clamp(20px, 5vw, 28px);
+  }
+  .marvlore-menu .sm-panel-item {
+    font-size: clamp(22px, 7vw, 32px);
+    padding-right: 28px;
+  }
+  .marvlore-menu .sm-item-caption {
+    white-space: normal;
+  }
+  .marvlore-menu .sm-socials-list {
+    flex-wrap: wrap;
+    gap: 14px 18px;
+  }
+}

@@ -14,6 +14,14 @@
 }
 body { font-optical-sizing: auto; }
 html { scroll-padding-top: 0; }
+/* Phase 0 mobile: stop page-level horizontal scroll from wide desktop stages. */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+body > * {
+  max-width: 100%;
+}
 .screen { scroll-margin-top: 0; }
 .wrap { width: 100%; max-width: var(--page-max); padding-inline: var(--page-gutter); }
 .hero { width: 100%; max-width: var(--page-max); min-height: 100svh; padding: var(--screen-padding) 0; display: grid; align-items: center; }
