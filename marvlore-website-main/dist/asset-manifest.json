@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T08:44:47.435Z",
+  "generatedAt": "2026-12-08T08:52:01.638Z",
   "hashLength": 10,
   "assets": {
-    "about/reference.css": "866817b58f",
+    "about/reference.css": "3822e29a5e",
     "about/reference.js": "c97d4aac67",
     "about-cards.js": "9850e4be8e",
     "about-experience.js": "df70632841",

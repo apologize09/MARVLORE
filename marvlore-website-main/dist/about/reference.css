@@ -20,36 +20,39 @@
 .reference-tail { height:max(80px,calc(var(--reference-size) * .72 - 50svh + 64px)); }
 html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointer-events:none; }
 
-/* Mobile plan A: intro above the ring; stats stay in the dark ring heart. */
+/* Mobile plan A: intro above ring; open ring heart; no dimming mask; stats clear of tiles. */
 @media (max-width: 760px) {
   .about.reference-about {
     padding: clamp(64px, 9svh, 96px) 0 0;
   }
   .reference-section {
-    --reference-size: min(100vw, 400px);
-    --reference-lead: max(24px, calc(var(--reference-size) * .2 - 14svh + 28px));
+    /* Larger ring → larger vertical aperture between the two arcs. */
+    --reference-size: min(118vw, 480px);
+    --reference-lead: max(24px, calc(var(--reference-size) * .18 - 12svh + 24px));
+    --reference-ring-top: 64%;
   }
   .reference-viewport {
     min-height: 0;
     height: 100svh;
   }
-  /* Full-bleed stage so intro can sit in the top safe band. */
   .reference-square {
     left: 0;
     top: 0;
     translate: none;
     width: 100%;
     height: 100%;
+    overflow: visible;
   }
   .reference-ring {
     inset: auto;
     left: 50%;
-    top: 58%;
+    top: var(--reference-ring-top);
     width: var(--reference-size);
     height: var(--reference-size);
     translate: -50% -50%;
-    scale: 0.96;
-    opacity: .4;
+    scale: 1;
+    /* No global dimming — collage reads at full strength. */
+    opacity: 1;
   }
   .reference-copy {
     left: 0;
@@ -57,17 +60,19 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     translate: none;
     width: 100%;
     height: 100%;
-    z-index: 60;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    /* Below tiles so type never paints over the ring. */
+    z-index: 15;
+    display: block;
     padding: 10px 16px 20px;
     background: transparent;
     border-radius: 0;
+    pointer-events: none;
   }
   .reference-intro {
-    flex: 0 0 auto;
+    position: relative;
+    z-index: 20;
     width: min(100%, 92%);
+    margin: 0 auto;
     padding: 4px 4px 8px;
     text-align: center;
   }
@@ -83,37 +88,43 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
   .reference-partner .scroll-reveal:first-child {
     color: #cfcfcf;
   }
+  /* Compact column locked to ring centre — stays inside the hole. */
   .reference-stats {
-    flex: 1 1 auto;
+    position: absolute;
+    left: 50%;
+    top: var(--reference-ring-top);
+    translate: -50% -50%;
+    z-index: 15;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: min(100%, 86%);
-    max-width: 340px;
-    margin: 12px auto 8px;
-    padding: 22px 16px;
-    border-radius: 16px;
-    background: #000a;
+    width: min(46vw, 176px);
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
     text-align: center;
+    gap: clamp(28px, 5.5svh, 44px);
   }
   .reference-stat {
-    margin-top: clamp(14px, 2.4svh, 22px);
-  }
-  .reference-stat:first-child {
     margin-top: 0;
   }
   .reference-stat strong {
-    font-size: clamp(40px, 11vw, 52px);
+    font-size: clamp(30px, 8.2vw, 38px);
   }
   .reference-stat p {
-    margin-top: 8px;
-    font-size: 13px;
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .reference-card-anchor {
+    z-index: 25 !important;
   }
   .reference-card-shell {
     box-shadow: none;
   }
   .reference-tail {
-    height: max(40px, calc(var(--reference-size) * .22 - 14svh + 28px));
+    height: max(40px, calc(var(--reference-size) * .18 - 12svh + 24px));
   }
 }
