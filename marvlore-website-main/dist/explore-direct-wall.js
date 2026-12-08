@@ -1,5 +1,6 @@
 // Reversible, sequential landing from the captured paper surface to the wall.
 // No intermediate ring, orbit or throwing gate owns a second animation clock.
+import {matchPhone} from './breakpoints.js?v=7ad8e9e2a8';
 const CAMERA=1000;
 const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -29,7 +30,7 @@ export const WALL_SCROLL_END=2.10;
 export const WALL_SCROLL_LINK=2.20;
 export const WALL_LAND_END=.96;
 // Phone sticky travel is short (~1.3–1.5svh); finish the wall while still pinned.
-export function wallScrollBounds(mobile=typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches){
+export function wallScrollBounds(mobile=matchPhone()){
  if(mobile)return {start:.32,end:1.05,link:1.18};
  return {start:WALL_SCROLL_START,end:WALL_SCROLL_END,link:WALL_SCROLL_LINK};
 }

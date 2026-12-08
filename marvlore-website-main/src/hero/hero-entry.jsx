@@ -5,6 +5,7 @@ import CircularCarousel from './CircularCarousel.jsx';
 import SplitText from './SplitText.jsx';
 import { heroProjects as staticHeroProjects } from './images.js';
 import { cardCornerRadius } from '../../dist/card-shape.js';
+import { isPhoneWidth } from '../../dist/breakpoints.js';
 import './hero.css';
 const haloSrc='./assets/orbit/hero-orbit-light.webp';
 
@@ -73,7 +74,7 @@ function HeroCarousel({titleTarget,items}){
   const stage=stageRef.current;if(!stage)return;
   const resize=()=>{
    const width=stage.clientWidth;
-   const mobile=width<=760;
+   const mobile=isPhoneWidth(width);
    setIsMobile(mobile);
    // Phone: desktop-isomorphic cylinder; fitBoost lifts post-fit face toward ~55%.
    setCardWidth(Math.round(mobile

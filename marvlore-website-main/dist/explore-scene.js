@@ -1,9 +1,9 @@
 import { aboutCards } from './about-cards.js?v=9850e4be8e';
-import { createExploreRenderer } from './explore-renderer.js?v=6395f355fe';
+import { createExploreRenderer } from './explore-renderer.js?v=af08821c98';
 import {wallCards} from './wall-cards.js?v=a29d7fba44';
 import {createExplorePlayback} from './explore-playback.js?v=252b33b3ef';
 import {FLIGHT_PREROLL,exploreBackgroundVisibility} from './explore-entry.js?v=c3577134d8';
-import {directWallProgress,wallScrollBounds} from './explore-direct-wall.js?v=b76b0056a0';
+import {directWallProgress,wallScrollBounds} from './explore-direct-wall.js?v=86b947246b';
 
 // Each floating sheet has its own replaceable image. Set image to a project URL;
 // the existing artwork is cropped into an independent viewport until replaced.
