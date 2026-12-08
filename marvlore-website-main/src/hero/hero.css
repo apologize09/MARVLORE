@@ -86,13 +86,18 @@
     top: 46%;
     translate: -50% -56%;
   }
-  .marvlore-circular-carousel .circular-carousel__title {
-    font-size: 12px;
-  }
   .marvlore-circular-carousel .circular-carousel__caption {
-    /* Below the stretched ring — keep clear of the face card. */
-    top: 72%;
+    /* Sit lower under the ring; title/count read clearer on phone. */
+    top: 80%;
     bottom: auto;
+    gap: 8px;
+  }
+  .marvlore-circular-carousel .circular-carousel__title {
+    font-size: clamp(15px, 4.2vw, 18px);
+  }
+  .marvlore-circular-carousel .circular-carousel__count {
+    font-size: 13px;
+    opacity: 0.65;
   }
   .hero-orbit-tools {
     display: none;
