@@ -73,11 +73,29 @@
   .marvlore-circular-carousel .circular-carousel__caption {
     bottom: 8px;
   }
-  .marvlore-circular-carousel .circular-carousel__card {
-    transition: opacity .18s ease;
+  /* Browsable ring: keep side cards visible and tappable. */
+  .hero-carousel-stage {
+    bottom: 36px;
   }
-  .marvlore-circular-carousel .circular-carousel__shade {
-    /* Stronger black veil on off-angle cards (driven by --cc-depth). */
-    mix-blend-mode: multiply;
+  .hero-orbit-tools {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    z-index: 3;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .orbit-actions {
+    display: none;
+  }
+  .orbit-hint {
+    color: #c8c8cc;
+    font-size: 11px;
+    letter-spacing: .03em;
+  }
+  .marvlore-circular-carousel {
+    touch-action: pan-y;
   }
 }

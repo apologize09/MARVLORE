@@ -108,14 +108,16 @@ function HeroCarousel({titleTarget,items}){
      const openingCompensation=1+(1/.65-1)*(1-titleLift);
      titleTarget?.style.setProperty('--hero-title-scale',(clock?.titleScale??1)*openingCompensation);
     }}
-    cardWidth={cardWidth} aspectRatio={16/9} speed={14} captions paused={paused||galleryOpen}
+    cardWidth={cardWidth} aspectRatio={16/9} speed={isMobile?10:14} captions paused={paused||galleryOpen}
     onItemClick={(item,index,source)=>window.dispatchEvent(new CustomEvent('marvlore:open-project',{detail:{items:carouselItems,index,source,titleSource:titleTarget}}))}
-    gap={cardWidth*(isMobile?-0.32:0.25)} spread={isMobile?0.64:1} curve={0} tilt={isMobile?-6:-14} perspective={cardWidth*(isMobile?1.55:3)} depthFade={isMobile?.82:.22} sideFade={isMobile?0.92:0} innerShade={.9}
-    pauseOnHover={false} parallax={0} stretch={0} focusOnClick={false} draggable={!paused&&!galleryOpen}
+    gap={cardWidth*(isMobile?-0.18:0.25)} spread={isMobile?0.78:1} curve={0} tilt={isMobile?-6:-14} perspective={cardWidth*(isMobile?1.55:3)} depthFade={isMobile?.36:.22} sideFade={isMobile?0.48:0} innerShade={.9}
+    pauseOnHover={false} parallax={0} stretch={0} focusOnClick={isMobile} snapOnRelease={isMobile}
+    dragGain={isMobile?1.35:1} momentum={isMobile?.72:.6} steppers={isMobile}
+    draggable={!paused&&!galleryOpen}
     cornerRadius={cardCornerRadius(cardWidth,cardWidth/(16/9))} className="marvlore-circular-carousel"/>}
   </div>
   <div className="hero-orbit-tools">
-   <span className="orbit-hint">拖动浏览精选作品 <span aria-hidden="true">↔</span></span>
+   <span className="orbit-hint">{isMobile?'滑动或点两侧切换 · 点正卡打开':'拖动浏览精选作品'} <span aria-hidden="true">↔</span></span>
    <div className="orbit-actions">
     <button className="orbit-replay" type="button" aria-label="重播首屏入场" disabled={!started||reduced}
      onClick={()=>{setPaused(false);setIntroStarted(false);setReplayKey(value=>value+1);}}><span aria-hidden="true">↻</span> 重播入场</button>

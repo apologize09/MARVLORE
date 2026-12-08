@@ -217,17 +217,22 @@ const CircularCarousel = ({
   draggable = true,
   momentum = 0.6,
   snap = true,
+  // When true, always snap after a drag even if autoplay is still "drift".
+  snapOnRelease = false,
+  // Multiplier on pointer→angle mapping (mobile wants a higher gain).
+  dragGain = 1,
   pauseOnHover = true,
   focusOnClick = true,
   parallax = 0.3,
   stretch = 0.5,
   depthFade = 0.55,
-  // 0 = desktop (no card opacity curve). Higher = side cards fade/scale away for a cleaner face card.
+  // 0 = no card opacity curve. Higher = side cards fade/scale away.
   sideFade = 0,
   fadeColor = '#000000',
   innerShade = 0.6,
   cornerRadius = 12,
   captions = false,
+  steppers = false,
   onChange,
   onIntroProgress,
   onIntroStart,
@@ -341,6 +346,8 @@ const CircularCarousel = ({
     draggable,
     momentum: clamp(momentum, 0, 1),
     snap,
+    snapOnRelease: Boolean(snapOnRelease),
+    dragGain: clamp(dragGain, 0.5, 3),
     pauseOnHover,
     parallax: reduced ? 0 : clamp(parallax, 0, 1),
     stretch: reduced ? 0 : clamp(stretch, 0, 1),
@@ -668,14 +675,14 @@ const CircularCarousel = ({
         const world = wrap(visualBase + angle);
         const facing = Math.cos(world * TO_RAD);
         if (s.sideFade > 0.001 && !flying && !directFlight) {
-          // Angle from front (0°) — keep the face solid, drop neighbours quickly.
+          // Mild atmosphere only — keep neighbours readable for browsing.
           const absAng = Math.abs(world);
-          const edge = clamp(absAng / 52, 0, 1);
+          const edge = clamp(absAng / 70, 0, 1);
           const opacity =
-            absAng < 14
+            absAng < 16
               ? 1
-              : clamp(1 - s.sideFade * (0.38 + 0.52 * Math.pow(edge, 0.8)), 0.08, 1);
-          const scale = absAng < 14 ? 1 : clamp(1 - s.sideFade * 0.26 * edge, 0.68, 1);
+              : clamp(1 - s.sideFade * (0.18 + 0.42 * Math.pow(edge, 0.95)), 0.42, 1);
+          const scale = absAng < 16 ? 1 : clamp(1 - s.sideFade * 0.12 * edge, 0.86, 1);
           card.style.opacity = opacity.toFixed(3);
           transform += ` scale(${scale.toFixed(3)})`;
         }
@@ -816,6 +823,7 @@ const CircularCarousel = ({
       angle: state.angle,
       moved: false,
       origin: 0,
+      pointerType: event.pointerType,
       samples: [{ time: performance.now(), angle: state.angle }]
     };
   };
@@ -835,7 +843,8 @@ const CircularCarousel = ({
     const delta = s.axis === 'x' ? event.clientY - press.y : event.clientX - press.x;
     const cross = s.axis === 'x' ? event.clientX - press.x : event.clientY - press.y;
     if (!press.moved) {
-      if (Math.abs(delta) < DRAG_THRESHOLD) return;
+      const threshold = press.pointerType === 'touch' ? 3 : DRAG_THRESHOLD;
+      if (Math.abs(delta) < threshold) return;
       if (Math.abs(cross) > Math.abs(delta) * 1.2 && event.pointerType !== 'mouse') {
         state.press = null;
         return;
@@ -850,7 +859,7 @@ const CircularCarousel = ({
         rootRef.current.setPointerCapture(event.pointerId);
       } catch {}
     }
-    const perPixel = 180 / (Math.PI * s.radius * state.fit);
+    const perPixel = (180 / (Math.PI * s.radius * state.fit)) * s.dragGain;
     state.angle = press.angle + (delta - press.origin) * perPixel * (s.layout.inward ? -1 : 1);
     const now = performance.now();
     press.samples.push({ time: now, angle: state.angle });
@@ -875,9 +884,18 @@ const CircularCarousel = ({
     state.velocity = velocity;
     if (Math.abs(velocity) > 60) state.dir = Math.sign(velocity);
     const coasting = s.autoplay === 'drift' && !(s.pauseOnHover && state.hover && event.pointerType === 'mouse');
-    if (s.snap && !coasting) {
+    if (s.snap && (s.snapOnRelease || !coasting)) {
       const tau = 0.18 + s.momentum * 1.5;
-      state.target = Math.round((state.angle + velocity * tau * 0.55) / s.step) * s.step;
+      const lead = s.snapOnRelease ? 0.58 : 0.55;
+      // Cap fling distance so a short swipe usually lands one card away.
+      let projected = state.angle + velocity * tau * lead;
+      if (s.snapOnRelease) {
+        const maxJump = s.step * (Math.abs(velocity) > 520 ? 2 : 1);
+        const from = Math.round(state.angle / s.step) * s.step;
+        projected = clamp(projected, from - maxJump, from + maxJump);
+      }
+      state.target = Math.round(projected / s.step) * s.step;
+      state.holdUntil = performance.now() + (s.snapOnRelease ? 1600 : 0);
     }
     wakeRef.current();
   };
@@ -906,7 +924,24 @@ const CircularCarousel = ({
     const card = event.target.closest?.('[data-cc-index]');
     if (!card) return;
     const index = Number(card.getAttribute('data-cc-index'));
-    if (focusOnClick) focusIndex(index);
+    // Side-card tap: rotate into focus first. Front-card tap: open the project.
+    if (focusOnClick && index !== activeRef.current) {
+      focusIndex(index);
+      return;
+    }
+    // Front card covers most of the screen; treat side margins as step zones.
+    if (focusOnClick && index === activeRef.current && rootRef.current) {
+      const root = rootRef.current.getBoundingClientRect();
+      const x = (event.clientX - root.left) / Math.max(root.width, 1);
+      if (x < 0.24) {
+        stepBy(-1);
+        return;
+      }
+      if (x > 0.76) {
+        stepBy(1);
+        return;
+      }
+    }
     onItemClick?.(list[index], index, event.target.closest('.circular-carousel__frame') || card);
   };
 
@@ -1047,6 +1082,32 @@ const CircularCarousel = ({
             <span className="circular-carousel__slash">/</span>
             <span>{String(count).padStart(2, '0')}</span>
           </span>
+        </div>
+      )}
+      {steppers && (
+        <div className="circular-carousel__steppers">
+          <button
+            type="button"
+            className="circular-carousel__step"
+            aria-label="上一张"
+            onClick={event => {
+              event.stopPropagation();
+              stepBy(-1);
+            }}
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className="circular-carousel__step"
+            aria-label="下一张"
+            onClick={event => {
+              event.stopPropagation();
+              stepBy(1);
+            }}
+          >
+            ›
+          </button>
         </div>
       )}
       <div className="circular-carousel__live" aria-live="polite" aria-atomic="true">
