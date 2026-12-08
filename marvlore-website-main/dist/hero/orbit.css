@@ -49,23 +49,34 @@
     padding: clamp(64px, 9svh, 88px) clamp(12px, 3.5vw, 20px) max(10px, env(safe-area-inset-bottom, 0px));
   }
   .hero .hero-inner {
-    /* Title sits close to the ring — one vertical beat. */
-    gap: 8px;
+    display: block;
+    position: relative;
+    gap: 0;
   }
+  /* Sit between nav and ring — lower than flush-under-nav, clear of the cylinder. */
   .hero #hero-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: clamp(56px, 11svh, 96px);
+    z-index: 3;
     white-space: normal;
     font-size: clamp(28px, 7.6vw, 38px);
     line-height: 1.1;
     letter-spacing: -.03em;
     padding-inline: 2px;
     text-align: center;
+    pointer-events: none;
+  }
+  .hero-stage {
+    position: absolute;
+    inset: 0;
   }
   .hero-split-title {
     white-space: normal !important;
     word-wrap: break-word !important;
     word-spacing: .04em;
   }
-  /* Lift the ring; pin caption under the cylinder (not stage bottom). */
   .hero-carousel-stage {
     top: 0;
     bottom: 0;
