@@ -63,7 +63,8 @@
     "rename:work-tag-slugs-en": "node ./scripts/rename-work-tag-slugs-en.mjs",
     "rename:work-tag-slugs-en:execute": "node ./scripts/rename-work-tag-slugs-en.mjs --execute",
     "dedupe:work-category-cm-edit": "node ./scripts/dedupe-work-category-cm-edit-layout.mjs",
-    "dedupe:work-category-cm-edit:execute": "node ./scripts/dedupe-work-category-cm-edit-layout.mjs --execute"
+    "dedupe:work-category-cm-edit:execute": "node ./scripts/dedupe-work-category-cm-edit-layout.mjs --execute",
+    "verify:cors-origins": "node --experimental-strip-types ./scripts/verify-cors-origins.mjs"
   },
   "dependencies": {
     "@strapi/database": "5.52.1",
