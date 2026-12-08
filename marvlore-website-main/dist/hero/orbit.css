@@ -61,7 +61,7 @@
     top: clamp(60px, 11svh, 92px);
     z-index: 3;
     white-space: normal;
-    font-size: clamp(38px, 10.2vw, 50px);
+    font-size: clamp(32px, 8.6vw, 42px);
     line-height: 1.05;
     letter-spacing: -.04em;
     padding-inline: 4px;
