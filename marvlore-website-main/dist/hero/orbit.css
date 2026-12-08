@@ -53,18 +53,18 @@
     position: relative;
     gap: 0;
   }
-  /* Sit between nav and ring — lower than flush-under-nav, clear of the cylinder. */
+  /* Larger type, lower into the nav–ring gap — keep ~20px clear air above the ring. */
   .hero #hero-title {
     position: absolute;
     left: 0;
     right: 0;
-    top: clamp(56px, 11svh, 96px);
+    top: clamp(60px, 11svh, 92px);
     z-index: 3;
     white-space: normal;
-    font-size: clamp(34px, 9.2vw, 46px);
-    line-height: 1.08;
-    letter-spacing: -.035em;
-    padding-inline: 2px;
+    font-size: clamp(38px, 10.2vw, 50px);
+    line-height: 1.05;
+    letter-spacing: -.04em;
+    padding-inline: 4px;
     text-align: center;
     pointer-events: none;
   }
@@ -91,7 +91,7 @@
   }
   .marvlore-circular-carousel .circular-carousel__caption {
     /* Below the stretched ring — keep clear of the face card. */
-    top: 68%;
+    top: 72%;
     bottom: auto;
   }
   .hero-orbit-tools {
