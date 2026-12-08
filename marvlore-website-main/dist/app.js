@@ -1,4 +1,4 @@
-import { Hero,Services,About,Work,Explore,Portal,Awards,Contact } from './components.js?v=8edd6c6edd';
+import { Hero,Services,About,Work,Explore,Portal,Awards,Contact } from './components.js?v=fd9e373c04';
 import { bootWorkBundle,getProjects,getWorkReelItems,getAwards,getWorkPage,getBundleLocale,getHeroProjects,getContact } from './cms/work-runtime.js?v=9ced1b3bd7';
 import { getCmsConfig } from './cms/config.js?v=570e58cba8';
 import { applyDocumentLang } from './cms/locale.js?v=654d705d77';
@@ -482,7 +482,7 @@ async function start(){
   if(mounted.explore)return;
   mounted.explore=true;
   activateSectionCss('explore');
-  const {mountExploreScene}=await import('./explore-scene.js?v=8011054c86');
+  const {mountExploreScene}=await import('./explore-scene.js?v=29ace21330');
   mountExploreScene();
  }
 

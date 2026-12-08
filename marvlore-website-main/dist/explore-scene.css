@@ -43,8 +43,9 @@
 
 /* Mobile: shorter sticky scene, copy fits the phone, smaller fallback sheets. */
 @media (max-width: 760px) {
+  /* Sticky travel ≈1.55svh; wall morph finishes ~1.05svh so the set layout is still on screen. */
   #explore.explore {
-    min-height: calc(100svh * 2.35);
+    min-height: calc(100svh * 2.55);
   }
   #explore .explore-scene {
     min-height: 0;

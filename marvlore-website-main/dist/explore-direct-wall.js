@@ -28,7 +28,15 @@ export const WALL_SCROLL_START=1.05;
 export const WALL_SCROLL_END=2.10;
 export const WALL_SCROLL_LINK=2.20;
 export const WALL_LAND_END=.96;
-export const directWallProgress=distance=>clamp((distance-WALL_SCROLL_START)/(WALL_SCROLL_END-WALL_SCROLL_START));
+// Phone sticky travel is short (~1.3–1.5svh); finish the wall while still pinned.
+export function wallScrollBounds(mobile=typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches){
+ if(mobile)return {start:.32,end:1.05,link:1.18};
+ return {start:WALL_SCROLL_START,end:WALL_SCROLL_END,link:WALL_SCROLL_LINK};
+}
+export const directWallProgress=(distance,mobile)=>{
+ const {start,end}=wallScrollBounds(mobile);
+ return clamp((distance-start)/(end-start));
+};
 const matrix=q=>{
  const [x,y,z,w]=q;
  return [1-2*(y*y+z*z),2*(x*y+w*z),2*(x*z-w*y),2*(x*y-w*z),1-2*(x*x+z*z),2*(y*z+w*x),2*(x*z+w*y),2*(y*z-w*x),1-2*(x*x+y*y)];
