@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T08:16:33.192Z",
+  "generatedAt": "2026-12-08T08:18:44.166Z",
   "hashLength": 10,
   "assets": {
     "about/reference.css": "e9cb53c7c7",
@@ -202,7 +202,7 @@
     "layout.css": "d99cbd58fc",
     "media-cdn.js": "4a6c7d09a5",
     "motion.js": "53e5c054f1",
-    "navigation/menu.css": "afc2651aac",
+    "navigation/menu.css": "f087e1abbd",
     "navigation/menu.js": "d8e658bb85",
     "page-start.js": "289443e760",
     "portal-wall.css": "a425c7629f",
