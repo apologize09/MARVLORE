@@ -19,5 +19,23 @@
 #marvlore-go .portal-copy h2 {font-family:var(--font-sans,'OPPO Sans'),sans-serif;font-size:clamp(42px,5.2vw,92px);font-weight:400;line-height:1;letter-spacing:-.045em;}
 #marvlore-go .portal-copy p {font-family:var(--font-sans,'OPPO Sans'),sans-serif;font-size:clamp(15px,1.4vw,25px);margin:14px 0 0;}
 
+@media (max-width: 760px) {
+  #marvlore-go.portal {min-height:100svh;}
+  #marvlore-go .portal-wall {min-height:0;height:100svh;}
+  #marvlore-go .portal-copy {
+    width:min(92%,max-content);
+    max-width:92%;
+    padding:0 8px;
+  }
+  #marvlore-go .portal-copy h2 {
+    font-size:clamp(28px,8vw,44px);
+    white-space:normal;
+  }
+  #marvlore-go .portal-copy p {
+    font-size:clamp(13px,3.6vw,16px);
+    margin-top:10px;
+  }
+}
+
 /* Fixed black edge masks; cards stay fully opaque as they pass beneath. */
 #marvlore-go .portal-wall::before {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to right,#000 0%,rgba(0,0,0,.9) 3%,transparent 17%,transparent 83%,rgba(0,0,0,.9) 97%,#000 100%);}

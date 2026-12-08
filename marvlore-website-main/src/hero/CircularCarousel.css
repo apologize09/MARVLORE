@@ -198,6 +198,43 @@
   white-space: nowrap;
 }
 
+.circular-carousel__steppers {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.circular-carousel__step {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 44px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  border: 0;
+  border-radius: 12px;
+  background: #141418a6;
+  color: #eee;
+  font-size: 28px;
+  line-height: 1;
+  backdrop-filter: blur(10px);
+}
+
+.circular-carousel__step:first-child {
+  left: 4px;
+}
+
+.circular-carousel__step:last-child {
+  right: 4px;
+}
+
+.circular-carousel__step:active {
+  background: #2a2a30cc;
+}
+
 @keyframes circular-carousel-title {
   from {
     opacity: 0;

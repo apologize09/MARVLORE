@@ -41,6 +41,38 @@
   #explore .explore-reveal-line,#explore .explore-arrow-reveal { opacity:1; transform:none; filter:none; }
 }
 
+/* Mobile: shorter sticky scene, copy fits the phone, smaller fallback sheets. */
+@media (max-width: 760px) {
+  /* Sticky travel ≈1.55svh; wall morph finishes ~1.05svh so the set layout is still on screen. */
+  #explore.explore {
+    min-height: calc(100svh * 2.55);
+  }
+  #explore .explore-scene {
+    min-height: 0;
+    height: 100svh;
+  }
+  #explore .explore-copy {
+    width: min(92vw, 100%);
+    max-width: 92%;
+    padding: 14px 12px;
+  }
+  #explore .explore-copy h2 {
+    font-size: clamp(28px, 8vw, 40px);
+    white-space: normal;
+  }
+  #explore .explore-copy p {
+    margin-top: 14px;
+    font-size: clamp(12px, 3.4vw, 15px);
+  }
+  #explore .explore-sheet {
+    width: clamp(96px, 28vw, 140px);
+    transform: translate(-50%, -50%) rotate(var(--fallback-angle)) translateY(-28vh) rotate(16deg);
+  }
+  #explore .dot-arrow {
+    margin-top: 18px;
+  }
+}
+
 /* Do not reveal the static fallback while the paper textures are loading. */
 #explore .explore-field.is-started:not(.is-webgl-ready):not(.is-fallback) { opacity:0; }
 

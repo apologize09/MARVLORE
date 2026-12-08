@@ -206,6 +206,7 @@ const CircularCarousel = ({
   aspectRatio = 1,
   gap = 25,
   curve,
+  spread,
   tilt,
   perspective,
   autoplay = 'drift',
@@ -216,15 +217,28 @@ const CircularCarousel = ({
   draggable = true,
   momentum = 0.6,
   snap = true,
+  // When true, always snap after a drag even if autoplay is still "drift".
+  snapOnRelease = false,
+  // Multiplier on pointer→angle mapping (mobile wants a higher gain).
+  dragGain = 1,
+  // Extra scale after fit (1 = unchanged). Useful when the ring is shrunk by span.
+  fitBoost = 1,
+  // Non-uniform vertical scale after fit — stretches the cylinder for portrait stages.
+  heightGain = 1,
+  // Fraction of view height added to vertical shift (negative lifts the ring).
+  stageBiasY = 0,
   pauseOnHover = true,
   focusOnClick = true,
   parallax = 0.3,
   stretch = 0.5,
   depthFade = 0.55,
+  // 0 = no card opacity curve. Higher = side cards fade/scale away.
+  sideFade = 0,
   fadeColor = '#000000',
   innerShade = 0.6,
   cornerRadius = 12,
   captions = false,
+  steppers = false,
   onChange,
   onIntroProgress,
   onIntroStart,
@@ -241,6 +255,7 @@ const CircularCarousel = ({
   const axis = layout.axis;
   const tiltValue = tilt ?? layout.tilt;
   const curveValue = layout.billboard ? 0 : clamp(curve ?? layout.curve, 0, 1);
+  const spreadValue = clamp(spread ?? layout.spread, 0.35, 2.5);
   const reduced = usePrefersReducedMotion();
 
   const cardW = Math.max(40, cardWidth);
@@ -250,11 +265,11 @@ const CircularCarousel = ({
 
   const radius = useMemo(() => {
     const n = Math.max(count, 3);
-    const pitch = (along + gap) * layout.spread;
+    const pitch = (along + gap) * spreadValue;
     const chord = pitch / (2 * Math.sin(Math.PI / n));
     const arc = (n * pitch) / (2 * Math.PI);
     return Math.max(chord + (arc - chord) * curveValue, along * 0.6);
-  }, [count, along, gap, curveValue, layout.spread]);
+  }, [count, along, gap, curveValue, spreadValue]);
 
   const tiles = useMemo(() => {
     const total = curveValue > 0.001 ? TILES : 1;
@@ -337,10 +352,16 @@ const CircularCarousel = ({
     draggable,
     momentum: clamp(momentum, 0, 1),
     snap,
+    snapOnRelease: Boolean(snapOnRelease),
+    dragGain: clamp(dragGain, 0.5, 3),
+    fitBoost: clamp(fitBoost, 0.8, 1.35),
+    heightGain: clamp(heightGain, 0.85, 1.65),
+    stageBiasY: clamp(stageBiasY, -0.35, 0.35),
     pauseOnHover,
     parallax: reduced ? 0 : clamp(parallax, 0, 1),
     stretch: reduced ? 0 : clamp(stretch, 0, 1),
     depthFade: clamp(depthFade, 0, 1),
+    sideFade: clamp(sideFade, 0, 1),
     captions,
     reduced
   };
@@ -483,15 +504,16 @@ const CircularCarousel = ({
       }
       const spanX = Math.max(maxX - minX, 1);
       const spanY = Math.max(maxY - minY, 1);
-      const fit = Math.min(1, width / spanX, height / spanY);
+      const fit = Math.min(1.25, Math.min(1, width / spanX, height / spanY) * s.fitBoost);
       state.fit = fit;
-      state.shift = -((minY + maxY) / 2) * fit - room / 2;
+      state.shift = -((minY + maxY) / 2) * fit - room / 2 + rect.height * s.stageBiasY;
       state.drop = s.axis === 'x' ? (rect.width / fit) * 0.55 + s.cardW : (rect.height / fit) * 0.55 + s.cardH;
       state.entryWidth = rect.width / fit;
       state.entryHeight = (rect.height - room) / fit;
       state.entryCenterY = -state.shift / fit - room / (2 * fit);
       stage.style.perspective = `${P}px`;
-      stage.style.transform = `translate3d(0, ${state.shift}px, 0) scale(${fit})`;
+      // heightGain stretches the cylinder on portrait without re-fitting spanY.
+      stage.style.transform = `translate3d(0, ${state.shift}px, 0) scale(${fit}) scaleY(${s.heightGain})`;
     };
     measureRef.current = measure;
 
@@ -659,10 +681,23 @@ const CircularCarousel = ({
           card.style.opacity=pose.opacity;
           visualBase=pose.angle;
         } else card.style.opacity = '';
-        card.style.transform = transform;
 
         const world = wrap(visualBase + angle);
         const facing = Math.cos(world * TO_RAD);
+        if (s.sideFade > 0.001 && !flying && !directFlight) {
+          // Mild atmosphere only — keep neighbours readable for browsing.
+          const absAng = Math.abs(world);
+          const edge = clamp(absAng / 70, 0, 1);
+          const opacity =
+            absAng < 16
+              ? 1
+              : clamp(1 - s.sideFade * (0.18 + 0.42 * Math.pow(edge, 0.95)), 0.42, 1);
+          const scale = absAng < 16 ? 1 : clamp(1 - s.sideFade * 0.12 * edge, 0.86, 1);
+          card.style.opacity = opacity.toFixed(3);
+          transform += ` scale(${scale.toFixed(3)})`;
+        }
+        card.style.transform = transform;
+        card.style.zIndex = String(Math.round(100 + facing * 100));
         if (s.layout.inward) card.style.visibility = Math.abs(world) > 86 ? 'hidden' : '';
         const fade = morph * s.depthFade * Math.pow((1 - facing) / 2, 1.25);
         card.style.setProperty('--cc-depth', fade.toFixed(3));
@@ -755,7 +790,7 @@ const CircularCarousel = ({
   useLayoutEffect(() => {
     measureRef.current();
     wakeRef.current();
-  }, [radius, cardW, cardH, tiltValue, perspective, preset, captions, count]);
+  }, [radius, cardW, cardH, tiltValue, perspective, preset, captions, count, fitBoost, heightGain, stageBiasY]);
 
   useEffect(() => {
     wakeRef.current();
@@ -798,6 +833,7 @@ const CircularCarousel = ({
       angle: state.angle,
       moved: false,
       origin: 0,
+      pointerType: event.pointerType,
       samples: [{ time: performance.now(), angle: state.angle }]
     };
   };
@@ -817,7 +853,8 @@ const CircularCarousel = ({
     const delta = s.axis === 'x' ? event.clientY - press.y : event.clientX - press.x;
     const cross = s.axis === 'x' ? event.clientX - press.x : event.clientY - press.y;
     if (!press.moved) {
-      if (Math.abs(delta) < DRAG_THRESHOLD) return;
+      const threshold = press.pointerType === 'touch' ? 3 : DRAG_THRESHOLD;
+      if (Math.abs(delta) < threshold) return;
       if (Math.abs(cross) > Math.abs(delta) * 1.2 && event.pointerType !== 'mouse') {
         state.press = null;
         return;
@@ -832,7 +869,7 @@ const CircularCarousel = ({
         rootRef.current.setPointerCapture(event.pointerId);
       } catch {}
     }
-    const perPixel = 180 / (Math.PI * s.radius * state.fit);
+    const perPixel = (180 / (Math.PI * s.radius * state.fit)) * s.dragGain;
     state.angle = press.angle + (delta - press.origin) * perPixel * (s.layout.inward ? -1 : 1);
     const now = performance.now();
     press.samples.push({ time: now, angle: state.angle });
@@ -857,9 +894,18 @@ const CircularCarousel = ({
     state.velocity = velocity;
     if (Math.abs(velocity) > 60) state.dir = Math.sign(velocity);
     const coasting = s.autoplay === 'drift' && !(s.pauseOnHover && state.hover && event.pointerType === 'mouse');
-    if (s.snap && !coasting) {
+    if (s.snap && (s.snapOnRelease || !coasting)) {
       const tau = 0.18 + s.momentum * 1.5;
-      state.target = Math.round((state.angle + velocity * tau * 0.55) / s.step) * s.step;
+      const lead = s.snapOnRelease ? 0.58 : 0.55;
+      // Cap fling distance so a short swipe usually lands one card away.
+      let projected = state.angle + velocity * tau * lead;
+      if (s.snapOnRelease) {
+        const maxJump = s.step * (Math.abs(velocity) > 520 ? 2 : 1);
+        const from = Math.round(state.angle / s.step) * s.step;
+        projected = clamp(projected, from - maxJump, from + maxJump);
+      }
+      state.target = Math.round(projected / s.step) * s.step;
+      state.holdUntil = performance.now() + (s.snapOnRelease ? 1600 : 0);
     }
     wakeRef.current();
   };
@@ -888,7 +934,11 @@ const CircularCarousel = ({
     const card = event.target.closest?.('[data-cc-index]');
     if (!card) return;
     const index = Number(card.getAttribute('data-cc-index'));
-    if (focusOnClick) focusIndex(index);
+    // Optional focus-then-open path (desktop hero keeps this off).
+    if (focusOnClick && index !== activeRef.current) {
+      focusIndex(index);
+      return;
+    }
     onItemClick?.(list[index], index, event.target.closest('.circular-carousel__frame') || card);
   };
 
@@ -1029,6 +1079,32 @@ const CircularCarousel = ({
             <span className="circular-carousel__slash">/</span>
             <span>{String(count).padStart(2, '0')}</span>
           </span>
+        </div>
+      )}
+      {steppers && (
+        <div className="circular-carousel__steppers">
+          <button
+            type="button"
+            className="circular-carousel__step"
+            aria-label="上一张"
+            onClick={event => {
+              event.stopPropagation();
+              stepBy(-1);
+            }}
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className="circular-carousel__step"
+            aria-label="下一张"
+            onClick={event => {
+              event.stopPropagation();
+              stepBy(1);
+            }}
+          >
+            ›
+          </button>
         </div>
       )}
       <div className="circular-carousel__live" aria-live="polite" aria-atomic="true">

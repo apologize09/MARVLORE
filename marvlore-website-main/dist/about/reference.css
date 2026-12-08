@@ -1,1 +1,131 @@
-.scroll-reveal{margin:20px 0}.scroll-reveal-text{display:block;font-size:clamp(1.6rem,4vw,3rem);line-height:1.5;font-weight:600}.scroll-reveal-word,.scroll-reveal-piece{display:inline-block}.about.reference-about{width:100%;max-width:none;padding:clamp(120px,16svh,200px) 0 0;background:#000;overflow:clip}.reference-section{--reference-size:min(990.15px,70vw);--reference-lead:max(160px,calc(var(--reference-size) * .72 - 50svh + 96px));position:relative;width:100%;padding-top:var(--reference-lead);color:#fff}.reference-viewport{position:relative;height:100svh;min-height:640px}.reference-square{position:absolute;left:50%;top:50%;width:var(--reference-size);height:var(--reference-size);translate:-50% -50%}.reference-ring{position:absolute;inset:0;scale:1.12}.reference-card-anchor{position:absolute}.reference-card-shell{width:100%;aspect-ratio:1;overflow:hidden;border-radius:calc(var(--reference-size) * .0292683);background:#1b1b1b;box-shadow:0 18px 40px #0000002e}.reference-card-shell img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}.reference-copy{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(652.05px,76%);z-index:50;text-align:center;font-family:var(--font-sans);pointer-events:none;transition:opacity .16s ease-out}.reference-copy h2{font-size:clamp(38.64px,2.415vw,43.47px);font-weight:400;line-height:1.2;letter-spacing:-.04em;white-space:nowrap}.reference-copy h2 .reference-chinese-name{margin-left:.16em;font-size:.96em;letter-spacing:0}.reference-partner{margin-top:16.905px;color:#aaa;font-size:16.905px;line-height:1.45;letter-spacing:-.025em;font-variant-caps:small-caps}.reference-stat{margin-top:clamp(26.565px,1.932vw,36.225px)}.reference-stat strong{display:block;font-size:clamp(62.79px,3.74325vw,70.035px);font-weight:400;line-height:1.05;letter-spacing:-.04em}.reference-stat .reference-plus{margin-left:.035em}.reference-stat p{margin-top:9.66px;font-size:16.905px;line-height:1.45;letter-spacing:-.015em;color:#aaa;font-variant-caps:small-caps}.reference-stat p>span{display:block}.reference-copy .scroll-reveal{display:block;margin:0}.reference-copy .scroll-reveal-text{font:inherit;line-height:inherit;letter-spacing:inherit}.reference-tail{height:max(80px,calc(var(--reference-size) * .72 - 50svh + 64px))}html.reference-collage-active .floating-nav{opacity:0;visibility:hidden;pointer-events:none}#work .work-reveal-line{overflow:visible}.work-card:hover .view-work>[data-work-reveal]{transform:none}.work-card .view-work:focus-visible .work-reveal-line,.work-card:focus-visible .work-reveal-line{opacity:1!important;filter:none!important}
+.about.reference-about { width:100%;max-width:none;padding:clamp(120px,16svh,200px) 0 0;background:#000;overflow:clip; }
+.reference-section { --reference-size:min(990.15px,70vw);--reference-lead:max(160px,calc(var(--reference-size) * .72 - 50svh + 96px));position:relative;width:100%;padding-top:var(--reference-lead);color:#fff; }
+.reference-viewport { position:relative;height:100svh;min-height:640px; }
+.reference-square { position:absolute;left:50%;top:50%;width:var(--reference-size);height:var(--reference-size);translate:-50% -50%; }
+.reference-ring { position:absolute;inset:0;scale:1.12; }
+.reference-card-anchor { position:absolute; }
+.reference-card-shell { width:100%;aspect-ratio:1;overflow:hidden;border-radius:calc(var(--reference-size) * .0292683);background:#1b1b1b;box-shadow:0 18px 40px #0000002e; }
+.reference-card-shell img { display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none; }
+.reference-copy { position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(652.05px,76%);z-index:50;text-align:center;font-family:var(--font-sans);pointer-events:none;transition:opacity .16s ease-out; }
+.reference-copy h2 { font-size:clamp(38.64px,2.415vw,43.47px);font-weight:400;line-height:1.2;letter-spacing:-.04em;white-space:nowrap; }
+.reference-copy h2 .reference-chinese-name { margin-left:.16em;font-size:.96em;letter-spacing:0; }
+.reference-partner { margin-top:16.905px;color:#aaa;font-size:16.905px;line-height:1.45;letter-spacing:-.025em;font-variant-caps:small-caps; }
+.reference-stat { margin-top:clamp(26.565px,1.932vw,36.225px); }
+.reference-stat strong { display:block;font-size:clamp(62.79px,3.74325vw,70.035px);font-weight:400;line-height:1.05;letter-spacing:-.04em; }
+.reference-stat .reference-plus { margin-left:.035em; }
+.reference-stat p { margin-top:9.66px;font-size:16.905px;line-height:1.45;letter-spacing:-.015em;color:#aaa;font-variant-caps:small-caps; }
+.reference-stat p > span { display:block; }
+.reference-copy .scroll-reveal { display:block;margin:0; }
+.reference-copy .scroll-reveal-text { font:inherit;line-height:inherit;letter-spacing:inherit; }
+.reference-tail { height:max(80px,calc(var(--reference-size) * .72 - 50svh + 64px)); }
+html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointer-events:none; }
+
+/* Mobile plan A: intro above ring; open ring heart; no dimming mask; stats clear of tiles. */
+@media (max-width: 760px) {
+  .about.reference-about {
+    padding: clamp(64px, 9svh, 96px) 0 0;
+  }
+  .reference-section {
+    /* Smaller ring so more of each tile stays on-screen; hole still fits stats. */
+    --reference-size: min(96vw, 372px);
+    --reference-lead: max(12px, calc(var(--reference-size) * .1 - 8svh + 12px));
+    /* Pull the ring up so the intro–ring gap isn’t a dead band. */
+    --reference-ring-top: 48%;
+  }
+  .reference-viewport {
+    min-height: 0;
+    height: 100svh;
+  }
+  .reference-square {
+    left: 0;
+    top: 0;
+    translate: none;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .reference-ring {
+    inset: auto;
+    left: 50%;
+    top: var(--reference-ring-top);
+    width: var(--reference-size);
+    height: var(--reference-size);
+    translate: -50% -50%;
+    scale: 1;
+    /* No global dimming — collage reads at full strength. */
+    opacity: 1;
+  }
+  .reference-copy {
+    left: 0;
+    top: 0;
+    translate: none;
+    width: 100%;
+    height: 100%;
+    /* Below tiles so type never paints over the ring. */
+    z-index: 15;
+    display: block;
+    padding: 10px 16px 20px;
+    background: transparent;
+    border-radius: 0;
+    pointer-events: none;
+  }
+  .reference-intro {
+    position: relative;
+    z-index: 20;
+    width: min(100%, 92%);
+    margin: 0 auto;
+    padding: 0 4px 4px;
+    text-align: center;
+  }
+  .reference-copy h2 {
+    white-space: normal;
+    font-size: clamp(24px, 6.4vw, 32px);
+  }
+  .reference-partner {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .reference-partner .scroll-reveal:first-child {
+    color: #cfcfcf;
+  }
+  /* Compact column locked to ring centre — stays inside the hole. */
+  .reference-stats {
+    position: absolute;
+    left: 50%;
+    top: var(--reference-ring-top);
+    translate: -50% -50%;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: min(48vw, 188px);
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+    gap: clamp(22px, 4.2svh, 34px);
+  }
+  .reference-stat {
+    margin-top: 0;
+  }
+  .reference-stat strong {
+    font-size: clamp(28px, 7.6vw, 36px);
+  }
+  .reference-stat p {
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .reference-card-anchor {
+    z-index: 25 !important;
+  }
+  .reference-card-shell {
+    box-shadow: none;
+  }
+  .reference-tail {
+    height: max(40px, calc(var(--reference-size) * .18 - 12svh + 24px));
+  }
+}

@@ -68,10 +68,17 @@ function HeroCarousel({titleTarget,items}){
   document.addEventListener('visibilitychange',update);
   return ()=>document.removeEventListener('visibilitychange',update);
  },[]);
+ const [isMobile,setIsMobile]=useState(false);
  useEffect(()=>{
   const stage=stageRef.current;if(!stage)return;
   const resize=()=>{
-   setCardWidth(Math.round(Math.min(720,Math.max(260,stage.clientWidth*.40))));
+   const width=stage.clientWidth;
+   const mobile=width<=760;
+   setIsMobile(mobile);
+   // Phone: desktop-isomorphic cylinder; fitBoost lifts post-fit face toward ~55%.
+   setCardWidth(Math.round(mobile
+    ? Math.min(320, Math.max(230, width * 0.78))
+    : Math.min(720, Math.max(260, width * 0.40))));
    if(titleTarget){
     const previous=titleTarget.style.getPropertyValue('--hero-title-y');
     titleTarget.style.setProperty('--hero-title-y','0px');
@@ -101,10 +108,12 @@ function HeroCarousel({titleTarget,items}){
      const openingCompensation=1+(1/.65-1)*(1-titleLift);
      titleTarget?.style.setProperty('--hero-title-scale',(clock?.titleScale??1)*openingCompensation);
     }}
-    cardWidth={cardWidth} aspectRatio={16/9} speed={14} captions paused={paused||galleryOpen}
+    cardWidth={cardWidth} aspectRatio={16/9} speed={isMobile?12:14} captions paused={paused||galleryOpen}
     onItemClick={(item,index,source)=>window.dispatchEvent(new CustomEvent('marvlore:open-project',{detail:{items:carouselItems,index,source,titleSource:titleTarget}}))}
-    gap={cardWidth*.25} curve={0} tilt={-14} perspective={cardWidth*3} depthFade={.22} innerShade={.9}
-    pauseOnHover={false} parallax={0} stretch={0} focusOnClick={false} draggable={!paused&&!galleryOpen}
+    gap={cardWidth*(isMobile?0.12:0.25)} spread={isMobile?0.9:1} curve={0} tilt={isMobile?-15:-14} perspective={cardWidth*(isMobile?2.35:3)} depthFade={.22} sideFade={0} innerShade={.9}
+    pauseOnHover={false} parallax={0} stretch={0} focusOnClick={false} snapOnRelease={isMobile}
+    dragGain={isMobile?1.2:1} momentum={isMobile?.65:.6} fitBoost={isMobile?1.16:1} heightGain={isMobile?1.36:1} stageBiasY={isMobile?0.02:0} steppers={false}
+    draggable={!paused&&!galleryOpen}
     cornerRadius={cardCornerRadius(cardWidth,cardWidth/(16/9))} className="marvlore-circular-carousel"/>}
   </div>
   <div className="hero-orbit-tools">

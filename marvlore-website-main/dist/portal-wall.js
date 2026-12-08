@@ -9,7 +9,10 @@ export function mountPortalWall(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let angle=STEP*2,velocity=0,targetTilt=0,tilts=Array(COUNT).fill(0),radius=900,visible=false,raf=0,last=0,drag=null,disposed=false;
  function resize(){
-  const width=stage.clientWidth,scale=.8,w=clamp(width*.187,152,242)*scale,h=(clamp(width*.138,112,178)+50)*scale,gap=clamp(width*.0075,7,12)*scale,rowgap=clamp(width*.0078,7,12)*scale;
+  const width=stage.clientWidth,mobile=width<=760,scale=mobile?.72:.8;
+  const w=clamp(width*(mobile?.28:.187),mobile?96:152,mobile?168:242)*scale;
+  const h=(clamp(width*(mobile?.2:.138),mobile?72:112,mobile?120:178)+(mobile?28:50))*scale;
+  const gap=clamp(width*.0075,mobile?5:7,12)*scale,rowgap=clamp(width*.0078,mobile?5:7,12)*scale;
   stage.style.setProperty('--wall-card-w',w+'px');stage.style.setProperty('--wall-card-h',h+'px');stage.style.setProperty('--wall-row-gap',rowgap+'px');
   radius=1.88*(w+gap)/Math.sin(STEP*2);paint();
  }

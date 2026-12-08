@@ -1,9 +1,9 @@
 import { aboutCards } from './about-cards.js?v=9850e4be8e';
-import { createExploreRenderer } from './explore-renderer.js?v=58243d8469';
+import { createExploreRenderer } from './explore-renderer.js?v=6395f355fe';
 import {wallCards} from './wall-cards.js?v=a29d7fba44';
 import {createExplorePlayback} from './explore-playback.js?v=252b33b3ef';
 import {FLIGHT_PREROLL,exploreBackgroundVisibility} from './explore-entry.js?v=c3577134d8';
-import {directWallProgress,WALL_SCROLL_START,WALL_SCROLL_LINK} from './explore-direct-wall.js?v=c13dba07ab';
+import {directWallProgress,wallScrollBounds} from './explore-direct-wall.js?v=b76b0056a0';
 
 // Each floating sheet has its own replaceable image. Set image to a project URL;
 // the existing artwork is cropped into an independent viewport until replaced.
@@ -72,7 +72,8 @@ export function mountExploreScene() {
     const backgroundVisibility=exploreBackgroundVisibility(distance);
     cardsStarted=backgroundVisibility>0;
     field.classList.toggle('is-started',cardsStarted);
-    playback.setProgress(directWallProgress(distance),reduced.matches,{releaseFlight:distance<WALL_SCROLL_START-.18});
+    const scrollBounds=wallScrollBounds();
+    playback.setProgress(directWallProgress(distance),reduced.matches,{releaseFlight:distance<scrollBounds.start-.12});
     if(drag&&playback.requested<1)endDrag({pointerId:drag.id});
     const bounds=scene.getBoundingClientRect();
     if(bounds.bottom<=0||bounds.top>=innerHeight)playback.synchronize();
@@ -125,7 +126,7 @@ export function mountExploreScene() {
   window.addEventListener('resize',resize,options);
   document.querySelectorAll('a[href="#marvlore-go"]').forEach(link=>link.addEventListener('click',event=>{
     event.preventDefault();history.replaceState(history.state,'','#marvlore-go');
-    window.scrollTo({top:section.getBoundingClientRect().top+window.scrollY+scene.clientHeight*WALL_SCROLL_LINK,behavior:reduced.matches?'instant':'smooth'});
+    window.scrollTo({top:section.getBoundingClientRect().top+window.scrollY+scene.clientHeight*wallScrollBounds().link,behavior:reduced.matches?'instant':'smooth'});
   },options));
   const wall=portal.querySelector('.portal-wall');
   wall.addEventListener('pointerdown',e=>{if(playback.morph<1||e.button!==0||e.target.closest('a,button'))return;drag={id:e.pointerId,x:e.clientX};wall.setPointerCapture(e.pointerId);wall.classList.add('is-dragging');},options);

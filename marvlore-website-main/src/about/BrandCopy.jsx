@@ -30,12 +30,14 @@ export default function BrandCopy({started}){
    {line(0,'h2',<>{aboutCopy.name}<span className="reference-chinese-name">{aboutCopy.chineseName}</span></>,{id:'about-title'})}
    <p className="reference-partner">{line(1,'span',aboutCopy.partner)}{line(2,'span',aboutCopy.partnerChinese)}</p>
   </div>
-  {aboutCopy.stats.map((stat,index)=>{
-   const first=3+aboutCopy.stats.slice(0,index).reduce((total,item)=>total+1+item.lines.length,0);
-   return <div key={stat.number} className="reference-stat">
-    {line(first,'strong',<>{stat.number}<span className="reference-plus">+</span></>)}
-    <p>{stat.lines.map((text,i)=><span key={i}>{line(first+i+1,'span',text)}</span>)}</p>
-   </div>;
-  })}
+  <div className="reference-stats">
+   {aboutCopy.stats.map((stat,index)=>{
+    const first=3+aboutCopy.stats.slice(0,index).reduce((total,item)=>total+1+item.lines.length,0);
+    return <div key={stat.number} className="reference-stat">
+     {line(first,'strong',<>{stat.number}<span className="reference-plus">+</span></>)}
+     <p>{stat.lines.map((text,i)=><span key={i}>{line(first+i+1,'span',text)}</span>)}</p>
+    </div>;
+   })}
+  </div>
  </div>;
 }

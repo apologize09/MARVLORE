@@ -40,3 +40,66 @@
 @media(prefers-reduced-motion:reduce){.hero-halo{animation:none;}}
 @media(prefers-reduced-transparency:reduce){.orbit-playback{background:#252528;backdrop-filter:none;}}
 @media(prefers-contrast:more){.orbit-playback{border-color:#bbb;}.orbit-hint{color:#ddd;}}
+
+/* Mobile: desktop-isomorphic cylinder as a portrait stage. */
+@media (max-width: 760px) {
+  .hero.screen {
+    min-height: 0;
+    height: 100svh;
+    padding: clamp(64px, 9svh, 88px) clamp(12px, 3.5vw, 20px) max(10px, env(safe-area-inset-bottom, 0px));
+  }
+  .hero .hero-inner {
+    display: block;
+    position: relative;
+    gap: 0;
+  }
+  /* Larger type, lower into the nav–ring gap — keep ~20px clear air above the ring. */
+  .hero #hero-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: clamp(60px, 11svh, 92px);
+    z-index: 3;
+    white-space: normal;
+    font-size: clamp(32px, 8.6vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -.04em;
+    padding-inline: 4px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .hero-stage {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-split-title {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    word-spacing: .04em;
+  }
+  .hero-carousel-stage {
+    top: 0;
+    bottom: 0;
+  }
+  .hero-halo {
+    width: 120%;
+    top: 46%;
+    translate: -50% -56%;
+  }
+  .marvlore-circular-carousel .circular-carousel__caption {
+    /* Sit lower under the ring; title/count read clearer on phone. */
+    top: 80%;
+    bottom: auto;
+    gap: 8px;
+  }
+  .marvlore-circular-carousel .circular-carousel__title {
+    font-size: clamp(15px, 4.2vw, 18px);
+  }
+  .marvlore-circular-carousel .circular-carousel__count {
+    font-size: 13px;
+    opacity: 0.65;
+  }
+  .hero-orbit-tools {
+    display: none;
+  }
+}
