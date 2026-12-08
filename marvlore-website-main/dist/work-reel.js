@@ -1,5 +1,5 @@
 import {titleCase} from './typography.js?v=bff0b2cf2f';
-import {createWorkNavigation} from './work-navigation.js?v=314b940e5b';
+import {createWorkNavigation} from './work-navigation.js?v=e19c53c60c';
 import {stepSpring,reducedMotion,clamp} from './motion.js?v=53e5c054f1';
 import {cardCornerRadius} from './card-shape.js?v=dc5814bef2';
 import {getWorkReelItems,getWorkReelOptions} from './cms/work-runtime.js?v=9ced1b3bd7';

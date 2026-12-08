@@ -22,10 +22,15 @@
 @media (max-width: 760px) {
   #marvlore-go.portal {min-height:100svh;}
   #marvlore-go .portal-wall {min-height:0;height:100svh;}
+  /* Soften centre vignette so the wall reads larger on phone. */
+  #marvlore-go .portal-wall::after {
+    background:radial-gradient(ellipse 58% 48% at center,#0005,transparent 78%);
+  }
   #marvlore-go .portal-copy {
     width:min(92%,max-content);
     max-width:92%;
     padding:0 8px;
+    top:42%;
   }
   #marvlore-go .portal-copy h2 {
     font-size:clamp(28px,8vw,44px);
