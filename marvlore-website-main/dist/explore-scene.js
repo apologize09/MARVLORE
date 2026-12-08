@@ -1,9 +1,10 @@
 import { aboutCards } from './about-cards.js?v=9850e4be8e';
-import { createExploreRenderer } from './explore-renderer.js?v=d14f16efd0';
+import { createExploreRenderer } from './explore-renderer.js?v=8b48a37f67';
 import {wallCards} from './wall-cards.js?v=a29d7fba44';
 import {createExplorePlayback} from './explore-playback.js?v=252b33b3ef';
-import {FLIGHT_PREROLL,exploreBackgroundVisibility} from './explore-entry.js?v=c3577134d8';
-import {directWallProgress,wallScrollBounds} from './explore-direct-wall.js?v=86b947246b';
+import {FLIGHT_PREROLL,exploreBackgroundVisibility,exploreIntroScrollWindow,exploreCopyEntry} from './explore-entry.js?v=4cca7b8c30';
+import {directWallProgress,wallScrollBounds} from './explore-direct-wall.js?v=fd142c9569';
+import {matchPhone} from './breakpoints.js?v=7ad8e9e2a8';
 
 // Each floating sheet has its own replaceable image. Set image to a project URL;
 // the existing artwork is cropped into an independent viewport until replaced.
@@ -39,7 +40,8 @@ export function mountExploreScene() {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const lines=[...scene.querySelectorAll('.explore-reveal-line')];
   const arrow=scene.querySelector('.explore-arrow-reveal');
-  const introEnd=1.52;
+  const phone=()=>matchPhone();
+  const introEnd=()=>phone()?1.15:1.52;
   let renderer,visible=false,disposed=false,raf=0,introTime=0;
   let cardsStarted=false;
   const section=scene.closest('#explore');
@@ -56,19 +58,20 @@ export function mountExploreScene() {
     el.style.filter='blur('+(8*(1-ease))+'px)';
   }
   function showIntro(){
-    lines.forEach((line,i)=>reveal(line,(introTime-i*.22)/1.05,54));
-    reveal(arrow,(introTime-.72)/.8,28);
-    scene.dataset.exploreStage=cardsStarted?'images':introTime>=introEnd?'images':'text';
+    const stagger=phone()?.14:.22;
+    const fade=phone()?.72:1.05;
+    lines.forEach((line,i)=>reveal(line,(introTime-i*stagger)/fade,phone()?36:54));
+    reveal(arrow,(introTime-(phone()?.48:.72))/(phone()?.55:.8),phone()?18:28);
+    scene.dataset.exploreStage=cardsStarted?'images':introTime>=introEnd()?'images':'text';
   }
   // Text is scrubbed by document scroll, never advanced by elapsed time.
   function updateScroll(){
     const top=section.getBoundingClientRect().top;
-    const start=innerHeight*.45,end=scene.clientHeight*.5;
+    const {start,end}=exploreIntroScrollWindow(innerHeight,scene.clientHeight);
     const progress=Math.max(0,Math.min(1,(start-top)/(start+end)));
-    introTime=progress*introEnd;showIntro();
+    introTime=progress*introEnd();showIntro();
     const distance=-top/scene.clientHeight;
-    const entry=Math.max(0,Math.min(1,(distance+.30)/.55));
-    entryVisibility=entry*entry*(3-2*entry);
+    entryVisibility=exploreCopyEntry(distance);
     const backgroundVisibility=exploreBackgroundVisibility(distance);
     cardsStarted=backgroundVisibility>0;
     field.classList.toggle('is-started',cardsStarted);
