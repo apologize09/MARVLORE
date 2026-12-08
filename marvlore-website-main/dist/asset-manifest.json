@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T08:28:59.019Z",
+  "generatedAt": "2026-12-08T08:44:47.435Z",
   "hashLength": 10,
   "assets": {
-    "about/reference.css": "e9cb53c7c7",
-    "about/reference.js": "2eae3891da",
+    "about/reference.css": "866817b58f",
+    "about/reference.js": "c97d4aac67",
     "about-cards.js": "9850e4be8e",
     "about-experience.js": "df70632841",
     "about-motion-model.js": "9c1e646b9b",
-    "app.js": "32c45f0a60",
+    "app.js": "3219b64912",
     "assets/about-arc-bottom.webp": "82760c4116",
     "assets/about-arc-top.webp": "6b2d982b8f",
     "assets/about-white/daily-mark.webp": "6a65d470ab",

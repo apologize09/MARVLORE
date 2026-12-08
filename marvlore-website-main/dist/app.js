@@ -445,7 +445,7 @@ async function start(){
   if(mounted.about)return;
   mounted.about=true;
   activateSectionCss('about');
-  const {mountReferenceCollage}=await import('./about/reference.js?v=2eae3891da');
+  const {mountReferenceCollage}=await import('./about/reference.js?v=c97d4aac67');
   mountReferenceCollage();
   ensureRevealObserver();
  }
@@ -463,7 +463,7 @@ async function start(){
    {mountWorkReel},
    {mountWorkFilters},
   ]=await Promise.all([
-   import('./about/reference.js?v=2eae3891da'),
+   import('./about/reference.js?v=c97d4aac67'),
    import('./work-interactions.js?v=203fae0eaf'),
    import('./work-entrance.js?v=70df8c2b46'),
    import('./work-reel.js?v=69584e8a45'),
@@ -503,7 +503,7 @@ async function start(){
    {mountSectionTextReveal},
    {mountAwardEffects},
   ]=await Promise.all([
-   import('./about/reference.js?v=2eae3891da'),
+   import('./about/reference.js?v=c97d4aac67'),
    import('./award-effects.js?v=aacf73b97d'),
   ]);
   mountSectionTextReveal({rootSelector:'#awards',textSelector:'[data-award-reveal]'});

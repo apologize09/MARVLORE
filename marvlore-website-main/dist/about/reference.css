@@ -20,44 +20,91 @@
 .reference-tail { height:max(80px,calc(var(--reference-size) * .72 - 50svh + 64px)); }
 html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointer-events:none; }
 
-/* Mobile: shrink collage, protect copy readability, drop 640 floor. */
+/* Mobile plan A: intro above the ring; stats stay in the dark ring heart. */
 @media (max-width: 760px) {
   .about.reference-about {
-    padding: clamp(72px, 10svh, 120px) 0 0;
+    padding: clamp(64px, 9svh, 96px) 0 0;
   }
   .reference-section {
-    --reference-size: min(100vw, 420px);
-    --reference-lead: max(40px, calc(var(--reference-size) * .28 - 18svh + 40px));
+    --reference-size: min(100vw, 400px);
+    --reference-lead: max(24px, calc(var(--reference-size) * .2 - 14svh + 28px));
   }
   .reference-viewport {
     min-height: 0;
     height: 100svh;
   }
+  /* Full-bleed stage so intro can sit in the top safe band. */
+  .reference-square {
+    left: 0;
+    top: 0;
+    translate: none;
+    width: 100%;
+    height: 100%;
+  }
   .reference-ring {
-    scale: 1.04;
-    opacity: .48;
+    inset: auto;
+    left: 50%;
+    top: 58%;
+    width: var(--reference-size);
+    height: var(--reference-size);
+    translate: -50% -50%;
+    scale: 0.96;
+    opacity: .4;
   }
   .reference-copy {
-    width: min(100%, 92%);
+    left: 0;
+    top: 0;
+    translate: none;
+    width: 100%;
+    height: 100%;
     z-index: 60;
-    padding: 18px 14px;
-    border-radius: 14px;
-    background: #000b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 16px 20px;
+    background: transparent;
+    border-radius: 0;
+  }
+  .reference-intro {
+    flex: 0 0 auto;
+    width: min(100%, 92%);
+    padding: 4px 4px 8px;
+    text-align: center;
   }
   .reference-copy h2 {
     white-space: normal;
     font-size: clamp(26px, 7vw, 34px);
   }
   .reference-partner {
-    margin-top: 12px;
+    margin-top: 10px;
     font-size: 13px;
     line-height: 1.5;
   }
+  .reference-partner .scroll-reveal:first-child {
+    color: #cfcfcf;
+  }
+  .reference-stats {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: min(100%, 86%);
+    max-width: 340px;
+    margin: 12px auto 8px;
+    padding: 22px 16px;
+    border-radius: 16px;
+    background: #000a;
+    text-align: center;
+  }
   .reference-stat {
-    margin-top: clamp(18px, 3svh, 28px);
+    margin-top: clamp(14px, 2.4svh, 22px);
+  }
+  .reference-stat:first-child {
+    margin-top: 0;
   }
   .reference-stat strong {
-    font-size: clamp(40px, 11vw, 54px);
+    font-size: clamp(40px, 11vw, 52px);
   }
   .reference-stat p {
     margin-top: 8px;
@@ -67,6 +114,6 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     box-shadow: none;
   }
   .reference-tail {
-    height: max(48px, calc(var(--reference-size) * .28 - 18svh + 32px));
+    height: max(40px, calc(var(--reference-size) * .22 - 14svh + 28px));
   }
 }
