@@ -7,6 +7,7 @@ import './experience.css';
 
 const clamp=value=>Math.max(0,Math.min(1,value));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const mobileLayout=matchMedia('(max-width: 760px)');
 
 function resolveServiceItems(){
  // Shared with app.js boot bundle via window — avoid importing the CMS runtime module
@@ -56,7 +57,7 @@ function ServiceDirectory({canAutoplay=false,items=staticServiceItems}){
   </header>
   <ul className="services-list" onPointerLeave={()=>setHovered(null)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(null);}}>
    {items.map((item,index)=><li key={item.id} data-service-enter={index+1}>
-    <button type="button" className={`service-item${active===index?' is-active':''}${leaving.includes(index)?' is-leaving':''}`} onPointerEnter={()=>{setHovered(index);setAutoIndex(index);}} onFocus={()=>{setFocused(index);setAutoIndex(index);}} aria-label={`${item.en} · ${item.cn}`} aria-describedby={`service-description-${item.id}`} style={{'--service-type-scale':item.typeScale??1}}>
+    <button type="button" className={`service-item${active===index?' is-active':''}${leaving.includes(index)?' is-leaving':''}`} onPointerEnter={()=>{setHovered(index);setAutoIndex(index);}} onPointerDown={()=>{setHovered(index);setAutoIndex(index);}} onFocus={()=>{setFocused(index);setAutoIndex(index);}} aria-label={`${item.en} · ${item.cn}`} aria-describedby={`service-description-${item.id}`} style={{'--service-type-scale':item.typeScale??1}}>
      <span className="service-preview" aria-hidden="true" onTransitionEnd={event=>{
       if(event.target===event.currentTarget&&active!==index&&(event.propertyName==='opacity'||event.propertyName==='transform')){
        setLeaving(indices=>indices.includes(index)?indices.filter(item=>item!==index):indices);
@@ -102,14 +103,20 @@ export function mountServices(){
  function update(){
   const rect=section.getBoundingClientRect(),distance=Math.max(1,section.offsetHeight-innerHeight);
   const progress=clamp(-rect.top/distance),inView=rect.bottom>0&&rect.top<innerHeight;
-  if(reduced.matches){
-   setAutoplayReady(false);
-   section.classList.add('services-reduced');directory.inert=false;title.style.transform='';
+  const useFlat=reduced.matches||mobileLayout.matches;
+  if(useFlat){
+   section.classList.toggle('services-reduced',reduced.matches);
+   section.classList.toggle('services-mobile',mobileLayout.matches&&!reduced.matches);
+   directory.inert=!inView;
+   directory.classList.toggle('is-visible',inView);
+   title.style.transform='';
    lines.forEach(line=>{line.style.opacity='1';line.style.filter='none';line.firstElementChild.style.transform='none';});
    entries.forEach(entry=>{entry.style.opacity='1';entry.style.filter='none';entry.style.transform='none';});
+   // Mobile keeps autoplay when the directory is on screen; reduced-motion stays manual.
+   setAutoplayReady(mobileLayout.matches&&!reduced.matches&&inView);
    return;
   }
-  section.classList.remove('services-reduced');
+  section.classList.remove('services-reduced','services-mobile');
   const motion=servicesTitleFrame(progress,stage.clientHeight,metrics);
   title.style.transform=`translateY(${motion.y}px)`;
   lines.forEach((line,index)=>{
@@ -132,5 +139,6 @@ export function mountServices(){
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('resize',()=>{measureTitle();schedule();});
  reduced.addEventListener('change',()=>{measureTitle();schedule();});
+ mobileLayout.addEventListener('change',()=>{measureTitle();schedule();});
  document.fonts.ready.then(()=>{measureTitle();schedule();});
 }

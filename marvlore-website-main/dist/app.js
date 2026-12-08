@@ -428,7 +428,7 @@ async function start(){
   if(mounted.nav)return;
   mounted.nav=true;
   activateSectionCss('nav');
-  const {mountSiteNavigation}=await import('./navigation/menu.js?v=8f8a524dc7');
+  const {mountSiteNavigation}=await import('./navigation/menu.js?v=d8e658bb85');
   mountSiteNavigation();
  }
 
@@ -436,7 +436,7 @@ async function start(){
   if(mounted.services)return;
   mounted.services=true;
   activateSectionCss('services');
-  const {mountServices}=await import('./services/experience.js?v=482268d7dd');
+  const {mountServices}=await import('./services/experience.js?v=9d0971ae44');
   mountServices();
   ensureRevealObserver();
  }

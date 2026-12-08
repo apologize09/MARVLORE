@@ -41,3 +41,49 @@
 #contact .contact-back-top[data-contact-motion]{display:inline-flex;}
 @media(prefers-reduced-motion:reduce){#contact *{transition:none!important;}#contact [data-contact-motion]{opacity:1!important;filter:none!important;transform:none!important;}}
 @media(prefers-contrast:more){#contact .contact-information dd,#contact .contact-label-main>small,#contact .contact-copy,#contact .contact-welcome,#contact .contact-address>.contact-address-cn,#contact .contact-studio-note,#contact .contact-studio-note>.contact-studio-cn,#contact .contact-footnote{color:#aaa;}}
+
+/* Mobile: single column; keep emails/phones fully visible (no nowrap clip). */
+@media (max-width: 760px) {
+  #contact.contact-colophon {
+    padding: clamp(96px, 12svh, 140px) clamp(20px, 5vw, 28px) 24px;
+  }
+  #contact .contact-columns {
+    grid-template-columns: 1fr;
+    gap: clamp(36px, 6svh, 56px);
+  }
+  #contact .contact-information {
+    align-self: stretch;
+    padding-top: 0;
+    gap: 22px;
+  }
+  #contact .contact-information-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  #contact #contact-title {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+  #contact .contact-address {
+    font-size: clamp(22px, 6vw, 30px);
+  }
+  #contact .contact-value-link,
+  #contact .contact-value-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-height: 0;
+  }
+  /* Hover-swap type is desktop-only; keep primary label/value readable on touch. */
+  #contact .contact-label-emphasis,
+  #contact .contact-value-large {
+    display: none;
+  }
+  #contact .contact-information-row:is(:hover, :focus-within) .contact-label-main,
+  #contact .contact-information-row:is(:hover, :focus-within) .contact-value-main {
+    opacity: 1;
+    transform: none;
+  }
+  #contact .contact-footnote {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
