@@ -1,1 +1,72 @@
-.scroll-reveal{margin:20px 0}.scroll-reveal-text{display:block;font-size:clamp(1.6rem,4vw,3rem);line-height:1.5;font-weight:600}.scroll-reveal-word,.scroll-reveal-piece{display:inline-block}.about.reference-about{width:100%;max-width:none;padding:clamp(120px,16svh,200px) 0 0;background:#000;overflow:clip}.reference-section{--reference-size:min(990.15px,70vw);--reference-lead:max(160px,calc(var(--reference-size) * .72 - 50svh + 96px));position:relative;width:100%;padding-top:var(--reference-lead);color:#fff}.reference-viewport{position:relative;height:100svh;min-height:640px}.reference-square{position:absolute;left:50%;top:50%;width:var(--reference-size);height:var(--reference-size);translate:-50% -50%}.reference-ring{position:absolute;inset:0;scale:1.12}.reference-card-anchor{position:absolute}.reference-card-shell{width:100%;aspect-ratio:1;overflow:hidden;border-radius:calc(var(--reference-size) * .0292683);background:#1b1b1b;box-shadow:0 18px 40px #0000002e}.reference-card-shell img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}.reference-copy{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(652.05px,76%);z-index:50;text-align:center;font-family:var(--font-sans);pointer-events:none;transition:opacity .16s ease-out}.reference-copy h2{font-size:clamp(38.64px,2.415vw,43.47px);font-weight:400;line-height:1.2;letter-spacing:-.04em;white-space:nowrap}.reference-copy h2 .reference-chinese-name{margin-left:.16em;font-size:.96em;letter-spacing:0}.reference-partner{margin-top:16.905px;color:#aaa;font-size:16.905px;line-height:1.45;letter-spacing:-.025em;font-variant-caps:small-caps}.reference-stat{margin-top:clamp(26.565px,1.932vw,36.225px)}.reference-stat strong{display:block;font-size:clamp(62.79px,3.74325vw,70.035px);font-weight:400;line-height:1.05;letter-spacing:-.04em}.reference-stat .reference-plus{margin-left:.035em}.reference-stat p{margin-top:9.66px;font-size:16.905px;line-height:1.45;letter-spacing:-.015em;color:#aaa;font-variant-caps:small-caps}.reference-stat p>span{display:block}.reference-copy .scroll-reveal{display:block;margin:0}.reference-copy .scroll-reveal-text{font:inherit;line-height:inherit;letter-spacing:inherit}.reference-tail{height:max(80px,calc(var(--reference-size) * .72 - 50svh + 64px))}html.reference-collage-active .floating-nav{opacity:0;visibility:hidden;pointer-events:none}#work .work-reveal-line{overflow:visible}.work-card:hover .view-work>[data-work-reveal]{transform:none}.work-card .view-work:focus-visible .work-reveal-line,.work-card:focus-visible .work-reveal-line{opacity:1!important;filter:none!important}
+.about.reference-about { width:100%;max-width:none;padding:clamp(120px,16svh,200px) 0 0;background:#000;overflow:clip; }
+.reference-section { --reference-size:min(990.15px,70vw);--reference-lead:max(160px,calc(var(--reference-size) * .72 - 50svh + 96px));position:relative;width:100%;padding-top:var(--reference-lead);color:#fff; }
+.reference-viewport { position:relative;height:100svh;min-height:640px; }
+.reference-square { position:absolute;left:50%;top:50%;width:var(--reference-size);height:var(--reference-size);translate:-50% -50%; }
+.reference-ring { position:absolute;inset:0;scale:1.12; }
+.reference-card-anchor { position:absolute; }
+.reference-card-shell { width:100%;aspect-ratio:1;overflow:hidden;border-radius:calc(var(--reference-size) * .0292683);background:#1b1b1b;box-shadow:0 18px 40px #0000002e; }
+.reference-card-shell img { display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none; }
+.reference-copy { position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(652.05px,76%);z-index:50;text-align:center;font-family:var(--font-sans);pointer-events:none;transition:opacity .16s ease-out; }
+.reference-copy h2 { font-size:clamp(38.64px,2.415vw,43.47px);font-weight:400;line-height:1.2;letter-spacing:-.04em;white-space:nowrap; }
+.reference-copy h2 .reference-chinese-name { margin-left:.16em;font-size:.96em;letter-spacing:0; }
+.reference-partner { margin-top:16.905px;color:#aaa;font-size:16.905px;line-height:1.45;letter-spacing:-.025em;font-variant-caps:small-caps; }
+.reference-stat { margin-top:clamp(26.565px,1.932vw,36.225px); }
+.reference-stat strong { display:block;font-size:clamp(62.79px,3.74325vw,70.035px);font-weight:400;line-height:1.05;letter-spacing:-.04em; }
+.reference-stat .reference-plus { margin-left:.035em; }
+.reference-stat p { margin-top:9.66px;font-size:16.905px;line-height:1.45;letter-spacing:-.015em;color:#aaa;font-variant-caps:small-caps; }
+.reference-stat p > span { display:block; }
+.reference-copy .scroll-reveal { display:block;margin:0; }
+.reference-copy .scroll-reveal-text { font:inherit;line-height:inherit;letter-spacing:inherit; }
+.reference-tail { height:max(80px,calc(var(--reference-size) * .72 - 50svh + 64px)); }
+html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointer-events:none; }
+
+/* Mobile: shrink collage, protect copy readability, drop 640 floor. */
+@media (max-width: 760px) {
+  .about.reference-about {
+    padding: clamp(72px, 10svh, 120px) 0 0;
+  }
+  .reference-section {
+    --reference-size: min(100vw, 420px);
+    --reference-lead: max(40px, calc(var(--reference-size) * .28 - 18svh + 40px));
+  }
+  .reference-viewport {
+    min-height: 0;
+    height: 100svh;
+  }
+  .reference-ring {
+    scale: 1.04;
+    opacity: .48;
+  }
+  .reference-copy {
+    width: min(100%, 92%);
+    z-index: 60;
+    padding: 18px 14px;
+    border-radius: 14px;
+    background: #000b;
+  }
+  .reference-copy h2 {
+    white-space: normal;
+    font-size: clamp(26px, 7vw, 34px);
+  }
+  .reference-partner {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .reference-stat {
+    margin-top: clamp(18px, 3svh, 28px);
+  }
+  .reference-stat strong {
+    font-size: clamp(40px, 11vw, 54px);
+  }
+  .reference-stat p {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .reference-card-shell {
+    box-shadow: none;
+  }
+  .reference-tail {
+    height: max(48px, calc(var(--reference-size) * .28 - 18svh + 32px));
+  }
+}

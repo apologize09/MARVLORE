@@ -19,3 +19,54 @@
 .reference-copy .scroll-reveal-text { font:inherit;line-height:inherit;letter-spacing:inherit; }
 .reference-tail { height:max(80px,calc(var(--reference-size) * .72 - 50svh + 64px)); }
 html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointer-events:none; }
+
+/* Mobile: shrink collage, protect copy readability, drop 640 floor. */
+@media (max-width: 760px) {
+  .about.reference-about {
+    padding: clamp(72px, 10svh, 120px) 0 0;
+  }
+  .reference-section {
+    --reference-size: min(100vw, 420px);
+    --reference-lead: max(40px, calc(var(--reference-size) * .28 - 18svh + 40px));
+  }
+  .reference-viewport {
+    min-height: 0;
+    height: 100svh;
+  }
+  .reference-ring {
+    scale: 1.04;
+    opacity: .48;
+  }
+  .reference-copy {
+    width: min(100%, 92%);
+    z-index: 60;
+    padding: 18px 14px;
+    border-radius: 14px;
+    background: #000b;
+  }
+  .reference-copy h2 {
+    white-space: normal;
+    font-size: clamp(26px, 7vw, 34px);
+  }
+  .reference-partner {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .reference-stat {
+    margin-top: clamp(18px, 3svh, 28px);
+  }
+  .reference-stat strong {
+    font-size: clamp(40px, 11vw, 54px);
+  }
+  .reference-stat p {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .reference-card-shell {
+    box-shadow: none;
+  }
+  .reference-tail {
+    height: max(48px, calc(var(--reference-size) * .28 - 18svh + 32px));
+  }
+}

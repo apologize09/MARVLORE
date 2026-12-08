@@ -127,7 +127,7 @@ async function start(){
 
  const initialRoute=parseWorkPath(location.pathname);
  const preferWork=initialRoute.type==='work-list'||initialRoute.type==='work-detail';
- const heroImportP=preferWork?null:import('./hero/orbit.js?v=d1d662a076');
+ const heroImportP=preferWork?null:import('./hero/orbit.js?v=9f4495886f');
  const cmsBoot=bootWorkBundle();
 
  if(preferWork)activateSectionCss('work');
@@ -414,7 +414,7 @@ async function start(){
  async function mountHero(){
   if(mounted.hero)return;
   try{
-   const {mountHeroOrbit}=await (heroImportP||import('./hero/orbit.js?v=d1d662a076'));
+   const {mountHeroOrbit}=await (heroImportP||import('./hero/orbit.js?v=9f4495886f'));
    mountHeroOrbit();
    mounted.hero=true;
    document.getElementById('home')?.classList.remove('boot-shell');
@@ -445,7 +445,7 @@ async function start(){
   if(mounted.about)return;
   mounted.about=true;
   activateSectionCss('about');
-  const {mountReferenceCollage}=await import('./about/reference.js?v=aa1da4205d');
+  const {mountReferenceCollage}=await import('./about/reference.js?v=2eae3891da');
   mountReferenceCollage();
   ensureRevealObserver();
  }
@@ -463,7 +463,7 @@ async function start(){
    {mountWorkReel},
    {mountWorkFilters},
   ]=await Promise.all([
-   import('./about/reference.js?v=aa1da4205d'),
+   import('./about/reference.js?v=2eae3891da'),
    import('./work-interactions.js?v=203fae0eaf'),
    import('./work-entrance.js?v=70df8c2b46'),
    import('./work-reel.js?v=69584e8a45'),
@@ -490,7 +490,7 @@ async function start(){
   if(mounted.portal)return;
   mounted.portal=true;
   activateSectionCss('portal');
-  const {mountPortalWall}=await import('./portal-wall.js?v=2a736d75bc');
+  const {mountPortalWall}=await import('./portal-wall.js?v=752982b584');
   mountPortalWall();
  }
 
@@ -503,7 +503,7 @@ async function start(){
    {mountSectionTextReveal},
    {mountAwardEffects},
   ]=await Promise.all([
-   import('./about/reference.js?v=aa1da4205d'),
+   import('./about/reference.js?v=2eae3891da'),
    import('./award-effects.js?v=aacf73b97d'),
   ]);
   mountSectionTextReveal({rootSelector:'#awards',textSelector:'[data-award-reveal]'});

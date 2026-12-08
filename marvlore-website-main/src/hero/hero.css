@@ -40,3 +40,37 @@
 @media(prefers-reduced-motion:reduce){.hero-halo{animation:none;}}
 @media(prefers-reduced-transparency:reduce){.orbit-playback{background:#252528;backdrop-filter:none;}}
 @media(prefers-contrast:more){.orbit-playback{border-color:#bbb;}.orbit-hint{color:#ddd;}}
+
+/* Mobile: fill the phone stage; allow title wrap; no 640px floor. */
+@media (max-width: 760px) {
+  .hero.screen {
+    min-height: 0;
+    height: 100svh;
+    padding: clamp(72px, 11svh, 96px) clamp(14px, 4vw, 22px) 10px;
+  }
+  .hero .hero-inner {
+    gap: clamp(10px, 1.6svh, 18px);
+  }
+  .hero #hero-title {
+    white-space: normal;
+    font-size: clamp(28px, 8vw, 40px);
+    line-height: 1.12;
+    letter-spacing: -.03em;
+    padding-inline: 2px;
+  }
+  .hero-split-title {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    word-spacing: .04em;
+  }
+  .hero-halo {
+    width: 128%;
+    top: calc(50% - 8px);
+  }
+  .marvlore-circular-carousel .circular-carousel__title {
+    font-size: 12px;
+  }
+  .marvlore-circular-carousel .circular-carousel__caption {
+    bottom: 8px;
+  }
+}

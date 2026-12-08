@@ -68,10 +68,17 @@ function HeroCarousel({titleTarget,items}){
   document.addEventListener('visibilitychange',update);
   return ()=>document.removeEventListener('visibilitychange',update);
  },[]);
+ const [isMobile,setIsMobile]=useState(false);
  useEffect(()=>{
   const stage=stageRef.current;if(!stage)return;
   const resize=()=>{
-   setCardWidth(Math.round(Math.min(720,Math.max(260,stage.clientWidth*.40))));
+   const width=stage.clientWidth;
+   const mobile=width<=760;
+   setIsMobile(mobile);
+   // Phone: larger face card, shallower ring. Desktop keeps the original 40% / 260 floor.
+   setCardWidth(Math.round(mobile
+    ? Math.min(360, Math.max(200, width * 0.88))
+    : Math.min(720, Math.max(260, width * 0.40))));
    if(titleTarget){
     const previous=titleTarget.style.getPropertyValue('--hero-title-y');
     titleTarget.style.setProperty('--hero-title-y','0px');
@@ -103,7 +110,7 @@ function HeroCarousel({titleTarget,items}){
     }}
     cardWidth={cardWidth} aspectRatio={16/9} speed={14} captions paused={paused||galleryOpen}
     onItemClick={(item,index,source)=>window.dispatchEvent(new CustomEvent('marvlore:open-project',{detail:{items:carouselItems,index,source,titleSource:titleTarget}}))}
-    gap={cardWidth*.25} curve={0} tilt={-14} perspective={cardWidth*3} depthFade={.22} innerShade={.9}
+    gap={cardWidth*(isMobile?-0.42:0.25)} spread={isMobile?0.58:1} curve={0} tilt={isMobile?-6:-14} perspective={cardWidth*(isMobile?1.55:3)} depthFade={isMobile?.1:.22} innerShade={.9}
     pauseOnHover={false} parallax={0} stretch={0} focusOnClick={false} draggable={!paused&&!galleryOpen}
     cornerRadius={cardCornerRadius(cardWidth,cardWidth/(16/9))} className="marvlore-circular-carousel"/>}
   </div>
