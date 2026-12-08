@@ -75,9 +75,9 @@ function HeroCarousel({titleTarget,items}){
    const width=stage.clientWidth;
    const mobile=width<=760;
    setIsMobile(mobile);
-   // Phone: larger face card, shallower ring. Desktop keeps the original 40% / 260 floor.
+   // Phone: desktop-isomorphic cylinder; fitBoost lifts post-fit face toward ~55%.
    setCardWidth(Math.round(mobile
-    ? Math.min(360, Math.max(200, width * 0.88))
+    ? Math.min(320, Math.max(230, width * 0.78))
     : Math.min(720, Math.max(260, width * 0.40))));
    if(titleTarget){
     const previous=titleTarget.style.getPropertyValue('--hero-title-y');
@@ -108,16 +108,16 @@ function HeroCarousel({titleTarget,items}){
      const openingCompensation=1+(1/.65-1)*(1-titleLift);
      titleTarget?.style.setProperty('--hero-title-scale',(clock?.titleScale??1)*openingCompensation);
     }}
-    cardWidth={cardWidth} aspectRatio={16/9} speed={isMobile?10:14} captions paused={paused||galleryOpen}
+    cardWidth={cardWidth} aspectRatio={16/9} speed={isMobile?12:14} captions paused={paused||galleryOpen}
     onItemClick={(item,index,source)=>window.dispatchEvent(new CustomEvent('marvlore:open-project',{detail:{items:carouselItems,index,source,titleSource:titleTarget}}))}
-    gap={cardWidth*(isMobile?-0.18:0.25)} spread={isMobile?0.78:1} curve={0} tilt={isMobile?-6:-14} perspective={cardWidth*(isMobile?1.55:3)} depthFade={isMobile?.36:.22} sideFade={isMobile?0.48:0} innerShade={.9}
-    pauseOnHover={false} parallax={0} stretch={0} focusOnClick={isMobile} snapOnRelease={isMobile}
-    dragGain={isMobile?1.35:1} momentum={isMobile?.72:.6} steppers={isMobile}
+    gap={cardWidth*(isMobile?0.12:0.25)} spread={isMobile?0.9:1} curve={0} tilt={isMobile?-12:-14} perspective={cardWidth*(isMobile?2.4:3)} depthFade={.22} sideFade={0} innerShade={.9}
+    pauseOnHover={false} parallax={0} stretch={0} focusOnClick={false} snapOnRelease={isMobile}
+    dragGain={isMobile?1.2:1} momentum={isMobile?.65:.6} fitBoost={isMobile?1.14:1} stageBiasY={isMobile?-0.1:0} steppers={false}
     draggable={!paused&&!galleryOpen}
     cornerRadius={cardCornerRadius(cardWidth,cardWidth/(16/9))} className="marvlore-circular-carousel"/>}
   </div>
   <div className="hero-orbit-tools">
-   <span className="orbit-hint">{isMobile?'滑动或点两侧切换 · 点正卡打开':'拖动浏览精选作品'} <span aria-hidden="true">↔</span></span>
+   <span className="orbit-hint">拖动浏览精选作品 <span aria-hidden="true">↔</span></span>
    <div className="orbit-actions">
     <button className="orbit-replay" type="button" aria-label="重播首屏入场" disabled={!started||reduced}
      onClick={()=>{setPaused(false);setIntroStarted(false);setReplayKey(value=>value+1);}}><span aria-hidden="true">↻</span> 重播入场</button>

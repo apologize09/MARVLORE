@@ -127,7 +127,7 @@ async function start(){
 
  const initialRoute=parseWorkPath(location.pathname);
  const preferWork=initialRoute.type==='work-list'||initialRoute.type==='work-detail';
- const heroImportP=preferWork?null:import('./hero/orbit.js?v=6f230e2f88');
+ const heroImportP=preferWork?null:import('./hero/orbit.js?v=b1e37efe61');
  const cmsBoot=bootWorkBundle();
 
  if(preferWork)activateSectionCss('work');
@@ -414,7 +414,7 @@ async function start(){
  async function mountHero(){
   if(mounted.hero)return;
   try{
-   const {mountHeroOrbit}=await (heroImportP||import('./hero/orbit.js?v=6f230e2f88'));
+   const {mountHeroOrbit}=await (heroImportP||import('./hero/orbit.js?v=b1e37efe61'));
    mountHeroOrbit();
    mounted.hero=true;
    document.getElementById('home')?.classList.remove('boot-shell');

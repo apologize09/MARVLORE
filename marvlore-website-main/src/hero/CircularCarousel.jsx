@@ -221,6 +221,10 @@ const CircularCarousel = ({
   snapOnRelease = false,
   // Multiplier on pointer→angle mapping (mobile wants a higher gain).
   dragGain = 1,
+  // Extra scale after fit (1 = unchanged). Useful when the ring is shrunk by span.
+  fitBoost = 1,
+  // Fraction of view height added to vertical shift (negative lifts the ring).
+  stageBiasY = 0,
   pauseOnHover = true,
   focusOnClick = true,
   parallax = 0.3,
@@ -348,6 +352,8 @@ const CircularCarousel = ({
     snap,
     snapOnRelease: Boolean(snapOnRelease),
     dragGain: clamp(dragGain, 0.5, 3),
+    fitBoost: clamp(fitBoost, 0.8, 1.35),
+    stageBiasY: clamp(stageBiasY, -0.35, 0.35),
     pauseOnHover,
     parallax: reduced ? 0 : clamp(parallax, 0, 1),
     stretch: reduced ? 0 : clamp(stretch, 0, 1),
@@ -495,9 +501,9 @@ const CircularCarousel = ({
       }
       const spanX = Math.max(maxX - minX, 1);
       const spanY = Math.max(maxY - minY, 1);
-      const fit = Math.min(1, width / spanX, height / spanY);
+      const fit = Math.min(1.25, Math.min(1, width / spanX, height / spanY) * s.fitBoost);
       state.fit = fit;
-      state.shift = -((minY + maxY) / 2) * fit - room / 2;
+      state.shift = -((minY + maxY) / 2) * fit - room / 2 + rect.height * s.stageBiasY;
       state.drop = s.axis === 'x' ? (rect.width / fit) * 0.55 + s.cardW : (rect.height / fit) * 0.55 + s.cardH;
       state.entryWidth = rect.width / fit;
       state.entryHeight = (rect.height - room) / fit;
@@ -780,7 +786,7 @@ const CircularCarousel = ({
   useLayoutEffect(() => {
     measureRef.current();
     wakeRef.current();
-  }, [radius, cardW, cardH, tiltValue, perspective, preset, captions, count]);
+  }, [radius, cardW, cardH, tiltValue, perspective, preset, captions, count, fitBoost, stageBiasY]);
 
   useEffect(() => {
     wakeRef.current();
@@ -924,23 +930,10 @@ const CircularCarousel = ({
     const card = event.target.closest?.('[data-cc-index]');
     if (!card) return;
     const index = Number(card.getAttribute('data-cc-index'));
-    // Side-card tap: rotate into focus first. Front-card tap: open the project.
+    // Optional focus-then-open path (desktop hero keeps this off).
     if (focusOnClick && index !== activeRef.current) {
       focusIndex(index);
       return;
-    }
-    // Front card covers most of the screen; treat side margins as step zones.
-    if (focusOnClick && index === activeRef.current && rootRef.current) {
-      const root = rootRef.current.getBoundingClientRect();
-      const x = (event.clientX - root.left) / Math.max(root.width, 1);
-      if (x < 0.24) {
-        stepBy(-1);
-        return;
-      }
-      if (x > 0.76) {
-        stepBy(1);
-        return;
-      }
     }
     onItemClick?.(list[index], index, event.target.closest('.circular-carousel__frame') || card);
   };
