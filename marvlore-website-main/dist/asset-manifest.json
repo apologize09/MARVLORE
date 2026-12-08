@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T08:06:09.094Z",
+  "generatedAt": "2026-12-08T08:08:47.812Z",
   "hashLength": 10,
   "assets": {
     "about/reference.css": "e9cb53c7c7",
@@ -207,7 +207,7 @@
     "page-start.js": "289443e760",
     "portal-wall.css": "a425c7629f",
     "portal-wall.js": "752982b584",
-    "project-gallery.css": "0713a5cff7",
+    "project-gallery.css": "33508c39e4",
     "project-gallery.js": "2847385654",
     "service-tag-assets.js": "e37bb9eb18",
     "service-tags.css": "c92b5f2017",

@@ -41,6 +41,49 @@ html.project-gallery-open{overflow:hidden}
 @media(prefers-reduced-transparency:reduce){.gallery-back,.gallery-close{background:#252525;backdrop-filter:none}}
 @media(prefers-contrast:more){.gallery-back,.gallery-close{border-color:#fff}.gallery-pagination i{background:#aaa}}
 
+/* Mobile: keep BACK / brand / close inside the viewport (was centered and overflowed left). */
+@media (max-width: 760px) {
+  .gallery-nav {
+    left: 0;
+    right: 0;
+    translate: none;
+    width: auto;
+    box-sizing: border-box;
+    padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+    gap: 8px;
+  }
+  /* Nav is crowded with media controls — drop brand wordmark on phone. */
+  .gallery-brand {
+    display: none;
+  }
+  .gallery-back {
+    flex-shrink: 0;
+    padding: 10px 12px;
+  }
+  .gallery-close {
+    flex-shrink: 0;
+  }
+  .gallery-video-controls,
+  .gallery-slideshow-controls {
+    min-width: 0;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #gallery-title {
+    left: 14px;
+    width: calc(100% - 28px);
+    font-size: clamp(28px, 8vw, 40px);
+  }
+  .gallery-pagination {
+    left: 14px;
+    right: 14px;
+    width: auto;
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .gallery-image-stack{position:absolute;inset:0;pointer-events:none;}
 .gallery-slideshow-controls{display:flex;align-items:center;gap:6px;}
 .gallery-slideshow-controls[hidden]{display:none;}
