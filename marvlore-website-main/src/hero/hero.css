@@ -71,16 +71,16 @@
     bottom: 0;
   }
   .hero-halo {
-    width: 115%;
-    top: 40%;
-    translate: -50% -58%;
+    width: 120%;
+    top: 46%;
+    translate: -50% -56%;
   }
   .marvlore-circular-carousel .circular-carousel__title {
     font-size: 12px;
   }
   .marvlore-circular-carousel .circular-carousel__caption {
-    /* Sit under the biased ring (stageBiasY lifts the cylinder). */
-    top: 50%;
+    /* Below the stretched ring — keep clear of the face card. */
+    top: 68%;
     bottom: auto;
   }
   .hero-orbit-tools {

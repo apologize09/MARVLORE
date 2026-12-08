@@ -223,6 +223,8 @@ const CircularCarousel = ({
   dragGain = 1,
   // Extra scale after fit (1 = unchanged). Useful when the ring is shrunk by span.
   fitBoost = 1,
+  // Non-uniform vertical scale after fit — stretches the cylinder for portrait stages.
+  heightGain = 1,
   // Fraction of view height added to vertical shift (negative lifts the ring).
   stageBiasY = 0,
   pauseOnHover = true,
@@ -353,6 +355,7 @@ const CircularCarousel = ({
     snapOnRelease: Boolean(snapOnRelease),
     dragGain: clamp(dragGain, 0.5, 3),
     fitBoost: clamp(fitBoost, 0.8, 1.35),
+    heightGain: clamp(heightGain, 0.85, 1.65),
     stageBiasY: clamp(stageBiasY, -0.35, 0.35),
     pauseOnHover,
     parallax: reduced ? 0 : clamp(parallax, 0, 1),
@@ -509,7 +512,8 @@ const CircularCarousel = ({
       state.entryHeight = (rect.height - room) / fit;
       state.entryCenterY = -state.shift / fit - room / (2 * fit);
       stage.style.perspective = `${P}px`;
-      stage.style.transform = `translate3d(0, ${state.shift}px, 0) scale(${fit})`;
+      // heightGain stretches the cylinder on portrait without re-fitting spanY.
+      stage.style.transform = `translate3d(0, ${state.shift}px, 0) scale(${fit}) scaleY(${s.heightGain})`;
     };
     measureRef.current = measure;
 
@@ -786,7 +790,7 @@ const CircularCarousel = ({
   useLayoutEffect(() => {
     measureRef.current();
     wakeRef.current();
-  }, [radius, cardW, cardH, tiltValue, perspective, preset, captions, count, fitBoost, stageBiasY]);
+  }, [radius, cardW, cardH, tiltValue, perspective, preset, captions, count, fitBoost, heightGain, stageBiasY]);
 
   useEffect(() => {
     wakeRef.current();
