@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T07:54:56.405Z",
+  "generatedAt": "2026-12-08T07:55:00.694Z",
   "hashLength": 10,
   "assets": {
     "about/reference.css": "e9cb53c7c7",
@@ -196,7 +196,7 @@
     "gallery-slideshow.js": "3359fe5d40",
     "gallery-video.js": "e90750e741",
     "hero/images.js": "809fa52db4",
-    "hero/orbit.css": "d72488013e",
+    "hero/orbit.css": "9c15b9d1eb",
     "hero/orbit.js": "b1e37efe61",
     "interactions.css": "0e671feba2",
     "layout.css": "d99cbd58fc",

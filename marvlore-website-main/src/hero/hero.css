@@ -80,7 +80,7 @@
   }
   .marvlore-circular-carousel .circular-carousel__caption {
     /* Sit under the biased ring (stageBiasY lifts the cylinder). */
-    top: 54%;
+    top: 50%;
     bottom: auto;
   }
   .hero-orbit-tools {
