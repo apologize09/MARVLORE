@@ -110,7 +110,7 @@ function HeroCarousel({titleTarget,items}){
     }}
     cardWidth={cardWidth} aspectRatio={16/9} speed={14} captions paused={paused||galleryOpen}
     onItemClick={(item,index,source)=>window.dispatchEvent(new CustomEvent('marvlore:open-project',{detail:{items:carouselItems,index,source,titleSource:titleTarget}}))}
-    gap={cardWidth*(isMobile?-0.42:0.25)} spread={isMobile?0.58:1} curve={0} tilt={isMobile?-6:-14} perspective={cardWidth*(isMobile?1.55:3)} depthFade={isMobile?.1:.22} innerShade={.9}
+    gap={cardWidth*(isMobile?-0.32:0.25)} spread={isMobile?0.64:1} curve={0} tilt={isMobile?-6:-14} perspective={cardWidth*(isMobile?1.55:3)} depthFade={isMobile?.82:.22} sideFade={isMobile?0.92:0} innerShade={.9}
     pauseOnHover={false} parallax={0} stretch={0} focusOnClick={false} draggable={!paused&&!galleryOpen}
     cornerRadius={cardCornerRadius(cardWidth,cardWidth/(16/9))} className="marvlore-circular-carousel"/>}
   </div>

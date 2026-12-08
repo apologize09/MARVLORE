@@ -222,6 +222,8 @@ const CircularCarousel = ({
   parallax = 0.3,
   stretch = 0.5,
   depthFade = 0.55,
+  // 0 = desktop (no card opacity curve). Higher = side cards fade/scale away for a cleaner face card.
+  sideFade = 0,
   fadeColor = '#000000',
   innerShade = 0.6,
   cornerRadius = 12,
@@ -343,6 +345,7 @@ const CircularCarousel = ({
     parallax: reduced ? 0 : clamp(parallax, 0, 1),
     stretch: reduced ? 0 : clamp(stretch, 0, 1),
     depthFade: clamp(depthFade, 0, 1),
+    sideFade: clamp(sideFade, 0, 1),
     captions,
     reduced
   };
@@ -661,10 +664,23 @@ const CircularCarousel = ({
           card.style.opacity=pose.opacity;
           visualBase=pose.angle;
         } else card.style.opacity = '';
-        card.style.transform = transform;
 
         const world = wrap(visualBase + angle);
         const facing = Math.cos(world * TO_RAD);
+        if (s.sideFade > 0.001 && !flying && !directFlight) {
+          // Angle from front (0°) — keep the face solid, drop neighbours quickly.
+          const absAng = Math.abs(world);
+          const edge = clamp(absAng / 52, 0, 1);
+          const opacity =
+            absAng < 14
+              ? 1
+              : clamp(1 - s.sideFade * (0.38 + 0.52 * Math.pow(edge, 0.8)), 0.08, 1);
+          const scale = absAng < 14 ? 1 : clamp(1 - s.sideFade * 0.26 * edge, 0.68, 1);
+          card.style.opacity = opacity.toFixed(3);
+          transform += ` scale(${scale.toFixed(3)})`;
+        }
+        card.style.transform = transform;
+        card.style.zIndex = String(Math.round(100 + facing * 100));
         if (s.layout.inward) card.style.visibility = Math.abs(world) > 86 ? 'hidden' : '';
         const fade = morph * s.depthFade * Math.pow((1 - facing) / 2, 1.25);
         card.style.setProperty('--cc-depth', fade.toFixed(3));

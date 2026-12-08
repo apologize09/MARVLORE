@@ -73,4 +73,11 @@
   .marvlore-circular-carousel .circular-carousel__caption {
     bottom: 8px;
   }
+  .marvlore-circular-carousel .circular-carousel__card {
+    transition: opacity .18s ease;
+  }
+  .marvlore-circular-carousel .circular-carousel__shade {
+    /* Stronger black veil on off-angle cards (driven by --cc-depth). */
+    mix-blend-mode: multiply;
+  }
 }
