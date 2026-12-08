@@ -3,11 +3,12 @@ import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {servicesTitleFrame,servicesListFrame,SERVICES_LIST_START} from './title-motion.js';
 import {serviceItems as staticServiceItems} from './items.js';
+import {phoneMediaQuery,matchFinePointer} from '../../dist/breakpoints.js';
 import './experience.css';
 
 const clamp=value=>Math.max(0,Math.min(1,value));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const mobileLayout=matchMedia('(max-width: 760px)');
+const mobileLayout=phoneMediaQuery();
 
 function resolveServiceItems(){
  // Shared with app.js boot bundle via window — avoid importing the CMS runtime module
@@ -57,7 +58,7 @@ function ServiceDirectory({canAutoplay=false,items=staticServiceItems}){
   </header>
   <ul className="services-list" onPointerLeave={()=>setHovered(null)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(null);}}>
    {items.map((item,index)=><li key={item.id} data-service-enter={index+1}>
-    <button type="button" className={`service-item${active===index?' is-active':''}${leaving.includes(index)?' is-leaving':''}`} onPointerEnter={()=>{setHovered(index);setAutoIndex(index);}} onPointerDown={()=>{setHovered(index);setAutoIndex(index);}} onFocus={()=>{setFocused(index);setAutoIndex(index);}} aria-label={`${item.en} · ${item.cn}`} aria-describedby={`service-description-${item.id}`} style={{'--service-type-scale':item.typeScale??1}}>
+    <button type="button" className={`service-item${active===index?' is-active':''}${leaving.includes(index)?' is-leaving':''}`} onPointerEnter={()=>{if(!matchFinePointer())return;setHovered(index);setAutoIndex(index);}} onPointerDown={()=>{setHovered(index);setAutoIndex(index);}} onFocus={()=>{setFocused(index);setAutoIndex(index);}} aria-label={`${item.en} · ${item.cn}`} aria-describedby={`service-description-${item.id}`} style={{'--service-type-scale':item.typeScale??1}}>
      <span className="service-preview" aria-hidden="true" onTransitionEnd={event=>{
       if(event.target===event.currentTarget&&active!==index&&(event.propertyName==='opacity'||event.propertyName==='transform')){
        setLeaving(indices=>indices.includes(index)?indices.filter(item=>item!==index):indices);

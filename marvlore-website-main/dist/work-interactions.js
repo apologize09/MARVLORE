@@ -1,10 +1,11 @@
 // Interaction references: React Bits SpotlightCard and TiltedCard.
 // Original implementation using the site's existing spring; no new runtime dependencies.
 import {Spring,reducedMotion,clamp} from './motion.js?v=53e5c054f1';
+import {FINE_POINTER_MQ} from './breakpoints.js?v=7ad8e9e2a8';
 
 export function mountWorkInteractions(root=document.querySelector('.work-grid')){
  if(!root)return;
- const fine=matchMedia('(hover: hover) and (pointer: fine)');
+ const fine=matchMedia(FINE_POINTER_MQ);
  const resets=[];
  root.querySelectorAll('.work-card').forEach(card=>{
   let hovering=false;

@@ -1,4 +1,4 @@
-import { Hero,Services,About,Work,Explore,Portal,Awards,Contact } from './components.js?v=fd9e373c04';
+import { Hero,Services,About,Work,Explore,Portal,Awards,Contact } from './components.js?v=a9473d10df';
 import { bootWorkBundle,getProjects,getWorkReelItems,getAwards,getWorkPage,getBundleLocale,getHeroProjects,getContact } from './cms/work-runtime.js?v=9ced1b3bd7';
 import { getCmsConfig } from './cms/config.js?v=570e58cba8';
 import { applyDocumentLang } from './cms/locale.js?v=654d705d77';
@@ -127,7 +127,7 @@ async function start(){
 
  const initialRoute=parseWorkPath(location.pathname);
  const preferWork=initialRoute.type==='work-list'||initialRoute.type==='work-detail';
- const heroImportP=preferWork?null:import('./hero/orbit.js?v=8d48637400');
+ const heroImportP=preferWork?null:import('./hero/orbit.js?v=b6f361d668');
  const cmsBoot=bootWorkBundle();
 
  if(preferWork)activateSectionCss('work');
@@ -414,7 +414,7 @@ async function start(){
  async function mountHero(){
   if(mounted.hero)return;
   try{
-   const {mountHeroOrbit}=await (heroImportP||import('./hero/orbit.js?v=8d48637400'));
+   const {mountHeroOrbit}=await (heroImportP||import('./hero/orbit.js?v=b6f361d668'));
    mountHeroOrbit();
    mounted.hero=true;
    document.getElementById('home')?.classList.remove('boot-shell');
@@ -436,7 +436,7 @@ async function start(){
   if(mounted.services)return;
   mounted.services=true;
   activateSectionCss('services');
-  const {mountServices}=await import('./services/experience.js?v=9d0971ae44');
+  const {mountServices}=await import('./services/experience.js?v=0271054b3f');
   mountServices();
   ensureRevealObserver();
  }
@@ -445,7 +445,7 @@ async function start(){
   if(mounted.about)return;
   mounted.about=true;
   activateSectionCss('about');
-  const {mountReferenceCollage}=await import('./about/reference.js?v=f7afa23be8');
+  const {mountReferenceCollage}=await import('./about/reference.js?v=b0c4952e93');
   mountReferenceCollage();
   ensureRevealObserver();
  }
@@ -463,8 +463,8 @@ async function start(){
    {mountWorkReel},
    {mountWorkFilters},
   ]=await Promise.all([
-   import('./about/reference.js?v=f7afa23be8'),
-   import('./work-interactions.js?v=203fae0eaf'),
+   import('./about/reference.js?v=b0c4952e93'),
+   import('./work-interactions.js?v=bc4c7a3fe7'),
    import('./work-entrance.js?v=70df8c2b46'),
    import('./work-reel.js?v=69584e8a45'),
    import('./cms/work-filter-mount.js?v=b084fc24c5'),
@@ -482,7 +482,7 @@ async function start(){
   if(mounted.explore)return;
   mounted.explore=true;
   activateSectionCss('explore');
-  const {mountExploreScene}=await import('./explore-scene.js?v=29ace21330');
+  const {mountExploreScene}=await import('./explore-scene.js?v=8576ac6d6a');
   mountExploreScene();
  }
 
@@ -503,7 +503,7 @@ async function start(){
    {mountSectionTextReveal},
    {mountAwardEffects},
   ]=await Promise.all([
-   import('./about/reference.js?v=f7afa23be8'),
+   import('./about/reference.js?v=b0c4952e93'),
    import('./award-effects.js?v=aacf73b97d'),
   ]);
   mountSectionTextReveal({rootSelector:'#awards',textSelector:'[data-award-reveal]'});

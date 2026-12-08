@@ -7,14 +7,14 @@ button:active,.dialog-contact:active { filter: brightness(.9); }
  transition: background .2s ease,opacity .35s ease;
 }
 .work-card:hover,.work-card:active { transform: translateY(var(--card-lift,0px)) scale(var(--card-scale,1)); }
-.work-card:hover { background:#242424; }
+/* .work-card:hover background gated via fine pointer in pointer.css; keep press feedback. */
 .work-card:active { background:#303030; }
 .work-card:focus-visible { outline:2px solid var(--lime);outline-offset:5px; }
 .work-card .view-work { font-size:12px; }
 .work-categories { display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;max-width:100%;margin:0 auto 28px;padding:5px;border:1px solid #ffffff12;border-radius:100px;background:#171719; }
 .work-categories button { min-height:44px;padding:10px 20px;border-radius:100px;background:transparent;color:#a7a7ad;font-size:13px;line-height:1.3;white-space:nowrap;transition:background .18s,color .18s; }
 .work-categories button[aria-pressed="true"] { color:#f7f7f5;background:#363639;box-shadow:0 1px 3px #0005; }
-.work-categories button:hover { color:#fff; }
+/* .work-categories button:hover gated in pointer.css */
 .work-categories button:active { background:#454548; }
 .tag[aria-pressed="true"] { outline:2px solid var(--lime);outline-offset:5px; }
 .work-filter { font-size:12px;gap:20px;margin-bottom:20px; }
@@ -22,7 +22,7 @@ button:active,.dialog-contact:active { filter: brightness(.9); }
 .floating-nav { padding:7px;isolation:isolate; }
 .floating-nav a { position:relative;z-index:1;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:500;letter-spacing:.01em; }
 .floating-nav a[aria-current="location"]:not(.nav-brand) { color:#fff; }
-.floating-nav a:not(.nav-brand):hover { background:transparent;color:#fff; }
+/* .floating-nav hover gated in pointer.css */
 .nav-indicator { position:absolute;z-index:0;left:0;top:7px;height:calc(100% - 14px);width:1px;border-radius:22px;background:#ffffff19;transform:translateX(var(--indicator-x,0px));pointer-events:none; }
 
 /* 原生 dialog 保留焦点圈定、Esc 与屏幕阅读器语义。 */
@@ -34,7 +34,7 @@ button:active,.dialog-contact:active { filter: brightness(.9); }
 .dialog-kicker { font-size:10px;letter-spacing:.1em;color:#b9b9c0; }
 .dialog-close { display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:76px;margin:0;padding:10px 16px;border-radius:100px;background:#ffffff14;font-size:12px;line-height:1.2; }
 .dialog-close span { font-size:23px;line-height:1; }
-.dialog-close:hover { background:#ffffff24; }
+/* .dialog-close:hover gated in pointer.css */
 .sheet-handle { display:none; }
 #dialog-content { padding:32px clamp(24px,4vw,56px) 48px; }
 #dialog-content .eyebrow { margin-bottom:12px;color:#b9b9c0; }
@@ -54,7 +54,7 @@ button:active,.dialog-contact:active { filter: brightness(.9); }
 .awards-track figure { flex:0 0 clamp(210px,27vw,280px);min-width:0;margin:0;transform-origin:center;transition:none; }
 .awards-track img { width:100%;height:auto;max-height:none;aspect-ratio:470/760;object-fit:contain;pointer-events:none; }
 .carousel-button { width:44px;height:44px;border:0;background:#252528;color:#eee;font-size:30px;padding:0 0 4px;line-height:1; }
-.carousel-button:hover { background:#39393c;color:#fff; }
+/* .carousel-button:hover gated in pointer.css */
 .carousel-button:active { transform:scale(.95); }
 .award-pagination { grid-column:2;display:flex;align-items:center;justify-content:center;gap:0; }
 .award-dot { width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none; }

@@ -1,0 +1,64 @@
+/* Coarse / fine pointer layer — keep in sync with dist/breakpoints.js FINE_POINTER_MQ.
+   Sticky hover transforms only apply when a true hover device is available.
+   Coarse pointers keep :active / :focus-visible / focus-within paths. */
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-art:hover img { transform: scale(1.012); }
+  .tag:hover { transform: translateY(-2px); }
+  .work-card:hover { transform: translateY(-3px); background: #242424; }
+  .work-card:hover img { transform: scale(1.025); }
+  .explore-copy:hover .dot-arrow { transform: translateY(5px); }
+  .portal-link:hover .portal-visual { transform: scale(1.012); }
+  .portfolio-link:hover { color: #fff; }
+  .work-categories button:hover { color: #fff; }
+  .floating-nav a:not(.nav-brand):hover { background: transparent; color: #fff; }
+  .dialog-close:hover { background: #ffffff24; }
+  .carousel-button:hover { background: #39393c; color: #fff; }
+  .gallery-back:hover,
+  .gallery-close:hover { background: #ffffff24; }
+  .gallery-media-button:hover { background: #ffffff24; }
+}
+
+/* Neutralize base-file sticky hovers on coarse / no-hover devices. */
+@media (hover: none), (pointer: coarse) {
+  .hero-art:hover img,
+  .tag:hover,
+  .work-card:hover,
+  .work-card:hover img,
+  .explore-copy:hover .dot-arrow,
+  .portal-link:hover .portal-visual {
+    transform: none;
+  }
+  .work-card:hover { background: inherit; }
+}
+
+/* Touch chrome: enforce ≥44px hit targets without reshaping desktop. */
+@media (pointer: coarse) {
+  .sm-toggle,
+  .marvlore-menu .sm-toggle,
+  .gallery-back,
+  .gallery-close,
+  .gallery-media-button,
+  .carousel-button,
+  .award-dot,
+  .dialog-close,
+  .orbit-playback,
+  .orbit-replay,
+  #contact .contact-copy,
+  #contact .contact-back-top {
+    min-height: var(--hit-min, 44px);
+  }
+  .gallery-media-button,
+  #contact .contact-copy,
+  #contact .contact-back-top {
+    min-width: var(--hit-min, 44px);
+  }
+}
+
+/* Safe area for fixed chrome on notched phones. */
+.marvlore-menu .staggered-menu-header {
+  padding-top: calc(22px + env(safe-area-inset-top, 0px));
+}
+.floating-nav {
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+}

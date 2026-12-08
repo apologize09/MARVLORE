@@ -23,19 +23,32 @@
 #contact .contact-value-large>span{display:block;padding-top:5px;font:300 clamp(26px,2.15vw,40px)/1.2 var(--font-heading);letter-spacing:-.025em;opacity:0;transform:translate3d(0,110%,0);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .28s ease;color:#f5f5f3;}
 #contact .contact-email-row .contact-value-large>span{font-size:clamp(20px,1.55vw,29px);padding-top:9px;}
 #contact .contact-information dt{position:relative;}
-#contact .contact-information-row:is(:hover,:focus-within) .contact-label-main,#contact .contact-information-row:is(:hover,:focus-within) .contact-value-main{opacity:0;transform:translate3d(0,-12px,0);}
-#contact .contact-information-row:is(:hover,:focus-within) .contact-label-emphasis i{opacity:1;transform:scale(1);}
-#contact .contact-information-row:is(:hover,:focus-within) .contact-label-emphasis>span,#contact .contact-information-row:is(:hover,:focus-within) .contact-value-large>span{opacity:1;transform:translate3d(0,0,0);}
+/* Hover-swap type is fine-pointer only; keyboard keeps focus-within everywhere. */
+@media (hover: hover) and (pointer: fine) {
+  #contact .contact-information-row:hover .contact-label-main,
+  #contact .contact-information-row:hover .contact-value-main{opacity:0;transform:translate3d(0,-12px,0);}
+  #contact .contact-information-row:hover .contact-label-emphasis i{opacity:1;transform:scale(1);}
+  #contact .contact-information-row:hover .contact-label-emphasis>span,
+  #contact .contact-information-row:hover .contact-value-large>span{opacity:1;transform:translate3d(0,0,0);}
+  #contact .contact-copy:hover{color:#e9e9ec;}
+  #contact .contact-back-top:hover{color:#fff;}
+  #contact .contact-value-link:hover{color:#f5f5f3;}
+  #contact .contact-value-link:hover::after{transform:scaleX(1);}
+}
+#contact .contact-information-row:focus-within .contact-label-main,
+#contact .contact-information-row:focus-within .contact-value-main{opacity:0;transform:translate3d(0,-12px,0);}
+#contact .contact-information-row:focus-within .contact-label-emphasis i{opacity:1;transform:scale(1);}
+#contact .contact-information-row:focus-within .contact-label-emphasis>span,
+#contact .contact-information-row:focus-within .contact-value-large>span{opacity:1;transform:translate3d(0,0,0);}
 #contact .contact-value-link::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,1,.36,1);}
-#contact .contact-value-link:is(:hover,:focus-visible){color:#f5f5f3;}
-#contact .contact-value-link:is(:hover,:focus-visible)::after{transform:scaleX(1);}
+#contact .contact-value-link:focus-visible{color:#f5f5f3;}
+#contact .contact-value-link:focus-visible::after{transform:scaleX(1);}
 #contact .contact-copy{display:flex;align-items:center;gap:6px;min-height:32px;margin-top:7px;padding:5px 0;border:0;border-radius:0;background:none;box-shadow:none;color:#696971;font-family:var(--font-sans);font-size:11px;line-height:1.5;cursor:pointer;transition:color .2s;}
-#contact .contact-copy:hover,#contact .contact-copy.is-copied{color:#e9e9ec;}
+#contact .contact-copy.is-copied{color:#e9e9ec;}
 #contact .contact-copy-check{width:14px;height:14px;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s;}
 #contact .contact-copy.is-copied .contact-copy-check{opacity:1;transform:scale(1);}
 #contact .contact-footnote{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:0;padding-top:clamp(52px,8svh,80px);font-size:10px;line-height:1.5;letter-spacing:.025em;color:#5f5f67;}
 #contact .contact-back-top{display:inline-flex;align-items:center;gap:12px;min-height:30px;color:#85858d;transition:color .2s;}
-#contact .contact-back-top:hover{color:#fff;}
 #contact a:focus-visible,#contact button:focus-visible{outline:1px solid #d1d1d6;outline-offset:6px;}
 #contact [data-contact-motion]{display:block;transition:opacity .12s linear,filter .12s linear,transform .12s ease-out;}
 #contact .contact-back-top[data-contact-motion]{display:inline-flex;}
