@@ -63,19 +63,20 @@
   #services.services-mobile .services-stage {
     position: relative;
     height: auto;
-    min-height: 100svh;
+    /* Content-sized: a forced 100svh left a black band before About. */
+    min-height: 0;
     display: flex;
     flex-direction: column;
     place-items: stretch;
     overflow: visible;
-    padding: 0 0 8vh;
+    padding: 0 0 3vh;
   }
   #services .services-title,
   #services.services-mobile .services-title {
     position: relative;
     inset: auto;
     display: block;
-    padding: clamp(88px, 12svh, 120px) 5vw 28px;
+    padding: clamp(44px, 5.5svh, 64px) 5vw 16px;
     pointer-events: none;
   }
   #services .services-title-inner {
@@ -89,7 +90,7 @@
   #services.services-mobile .services-directory {
     position: relative;
     inset: auto;
-    padding: 0 5vw 4vh;
+    padding: 0 5vw 2vh;
     pointer-events: auto;
   }
   #services .services-directory-heading {

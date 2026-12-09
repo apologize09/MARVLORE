@@ -29,6 +29,17 @@
  #awards.awards{gap:clamp(88px,11svh,132px);padding-bottom:clamp(88px,10svh,132px);}
  #awards .awards-carousel{flex:0 0 auto;margin-top:0;}
 }
+/* Phone: cut the Go→Awards / Awards→Contact black bands without touching desktop. */
+@media(max-width:760px){
+ #awards.awards{
+  /* Pull into the empty lower half of the Go wall without covering tiles. */
+  margin-top:-72px;
+  padding-top:clamp(64px,8svh,80px);
+  padding-bottom:clamp(28px,4svh,44px);
+  gap:clamp(24px,3.5svh,36px);
+ }
+ #awards .awards-carousel{margin-top:0;}
+}
 
 #awards .awards-track figure{border:0;box-shadow:none;background:transparent;}
 #awards .award-artwork{position:absolute;overflow:hidden;}

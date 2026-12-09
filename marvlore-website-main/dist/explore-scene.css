@@ -45,7 +45,7 @@
 @media (max-width: 760px) {
   /* Sticky travel ≈1.55svh; wall morph finishes ~1.05svh so the set layout is still on screen. */
   #explore.explore {
-    min-height: calc(100svh * 2.55);
+    min-height: calc(100svh * 2.35);
   }
   #explore .explore-scene {
     min-height: 0;
@@ -54,6 +54,7 @@
   #explore .explore-copy {
     width: min(92vw, 100%);
     max-width: 92%;
+    top: 44%;
     padding: 14px 12px;
   }
   #explore .explore-copy h2 {
