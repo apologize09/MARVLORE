@@ -18,7 +18,7 @@ test('phone Services / About / Work / Awards / Contact tighten inter-section pad
  assert.match(services,/padding:\s*clamp\(44px,\s*5\.5svh,\s*64px\)/);
  assert.match(services,/\/\* Content-sized:[^*]+\*\/\s*min-height:\s*0;/);
  assert.match(about,/padding:\s*clamp\(36px,\s*5svh,\s*56px\)\s*0\s*0/);
- assert.match(about,/--reference-ring-top:\s*clamp\(268px,\s*38svh,\s*320px\)/);
+ assert.match(about,/--reference-ring-top:\s*calc\(var\(--reference-intro-block\)/);
  assert.match(about,/\.reference-viewport\s*\{[\s\S]*?height:\s*calc\(var\(--reference-ring-top\)/);
  assert.match(about,/\.reference-tail\s*\{[\s\S]*?height:\s*8px/);
  assert.match(work,/#work\.work-reel\s*\{[\s\S]*?min-height:\s*0;[\s\S]*?padding:clamp\(20px,3svh,32px\)/);
