@@ -27,16 +27,21 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     padding: clamp(36px, 5svh, 56px) 0 0;
   }
   .reference-section {
-    /* Smaller ring so more of each tile stays on-screen; hole still fits stats. */
-    --reference-size: min(96vw, 372px);
+    /*
+      Top-arc cards sit above the ring box (~top -22% of size). Ring centre must
+      clear intro + that overhang on every phone height — not a fixed px clamp.
+    */
+    --reference-size: min(78vw, 40svh, 280px);
     --reference-lead: 0px;
-    /* Absolute centre below the intro; tall enough that bottom tiles aren’t clipped. */
-    --reference-ring-top: clamp(268px, 38svh, 320px);
+    /* Title + EN/ZH partner; keep ≥ measured intro height across phones. */
+    --reference-intro-block: clamp(118px, 18svh, 152px);
+    /* Phone top arc peaks ~−21% of size; centre − 0.5·size − 0.21·size ≈ 0.71·size. */
+    --reference-ring-top: calc(var(--reference-intro-block) + (var(--reference-size) * .74) + 22px);
   }
   .reference-viewport {
     min-height: 0;
-    /* ~0.58*size clears the lower arc; was 100svh and left a half-screen void. */
-    height: calc(var(--reference-ring-top) + (var(--reference-size) * .58) + 36px);
+    /* Clear lower arc (phone bottom peak ~+54% of size below centre). */
+    height: calc(var(--reference-ring-top) + (var(--reference-size) * .78) + 28px);
   }
   .reference-square {
     left: 0;
@@ -54,6 +59,9 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     height: var(--reference-size);
     translate: -50% -50%;
     scale: 1;
+    /* Keep ring under copy — card z-index must not escape above text. */
+    z-index: 1;
+    isolation: isolate;
     /* No global dimming — collage reads at full strength. */
     opacity: 1;
   }
@@ -63,8 +71,11 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     translate: none;
     width: 100%;
     height: 100%;
-    /* Below tiles so type never paints over the ring. */
-    z-index: 15;
+    /*
+      Must beat card z-index (20–40). Mobile used to set 15, so tiles painted
+      over title/partner/stats whenever the ring stacking context collapsed.
+    */
+    z-index: 50;
     display: block;
     padding: 10px 16px 20px;
     background: transparent;
@@ -73,20 +84,22 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
   }
   .reference-intro {
     position: relative;
-    z-index: 20;
+    z-index: 2;
     width: min(100%, 92%);
+    max-width: 22rem;
     margin: 0 auto;
-    padding: 0 4px 4px;
+    /* Extra air under partner before the top arc lands. */
+    padding: 0 4px 18px;
     text-align: center;
   }
   .reference-copy h2 {
     white-space: normal;
-    font-size: clamp(24px, 6.4vw, 32px);
+    font-size: clamp(22px, 5.8vw, 30px);
   }
   .reference-partner {
-    margin-top: 8px;
-    font-size: 12px;
-    line-height: 1.45;
+    margin-top: 6px;
+    font-size: clamp(11px, 3.1vw, 13px);
+    line-height: 1.4;
   }
   .reference-partner .scroll-reveal:first-child {
     color: #cfcfcf;
@@ -97,19 +110,18 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     left: 50%;
     top: var(--reference-ring-top);
     translate: -50% -50%;
-    /* Above flying tiles so 8+ / 60+ stay readable during entry. */
-    z-index: 30;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: min(48vw, 188px);
+    width: min(38vw, 148px);
     margin: 0;
     padding: 0;
     border-radius: 0;
     background: transparent;
     text-align: center;
-    gap: clamp(22px, 4.2svh, 34px);
+    gap: clamp(14px, 2.8svh, 22px);
     opacity: 0;
     transition: opacity .35s ease;
   }
@@ -127,14 +139,20 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     margin-top: 0;
   }
   .reference-stat strong {
-    font-size: clamp(28px, 7.6vw, 36px);
+    font-size: clamp(24px, 6.4vw, 30px);
   }
   .reference-stat p {
-    margin-top: 5px;
-    font-size: 12px;
-    line-height: 1.35;
+    margin-top: 3px;
+    font-size: 10.5px;
+    line-height: 1.28;
+  }
+  /* Drop the densest detail line on phone so the heart stays open. */
+  .reference-stat:first-child p > span:nth-child(3),
+  .reference-stat:first-child p > span:nth-child(4) {
+    display: none;
   }
   .reference-card-anchor {
+    /* Ordering within the ring only — ring isolation keeps these under copy. */
     z-index: 25 !important;
   }
   .reference-card-shell {
@@ -142,5 +160,33 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
   }
   .reference-tail {
     height: 8px;
+  }
+}
+
+/* Short phones: shrink ring further so intro + arcs still fit without overlap. */
+@media (max-width: 760px) and (max-height: 720px) {
+  .reference-section {
+    --reference-size: min(72vw, 36svh, 260px);
+    --reference-intro-block: clamp(110px, 17svh, 136px);
+  }
+  .reference-stat strong {
+    font-size: clamp(24px, 6.8vw, 32px);
+  }
+  .reference-stat p {
+    font-size: 11px;
+  }
+  .reference-stats {
+    gap: clamp(20px, 3.6svh, 30px);
+    width: min(40vw, 152px);
+  }
+}
+
+@media (max-width: 760px) and (max-height: 640px) {
+  .reference-section {
+    --reference-size: min(68vw, 32svh, 232px);
+    --reference-intro-block: clamp(104px, 16svh, 124px);
+  }
+  .reference-stats {
+    gap: clamp(16px, 3svh, 24px);
   }
 }

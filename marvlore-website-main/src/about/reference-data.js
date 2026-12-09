@@ -1,4 +1,5 @@
 // 这一屏的独立素材、位置和交互参数。后续逐张替换 artworks 即可。
+import {matchPhone} from '../../dist/breakpoints.js';
 export const referenceSource='https://www.lu78.art/';
 // Let the central copy lead before the two card arcs begin assembling.
 export const referenceEntryDelay=.4;
@@ -19,6 +20,9 @@ const artworks=[
 ];
 const entryOrder=[2,1,0,5,6,7,8,9,3,4];
 const topY=[11.5,2,-3.5,2,11.5],bottomY=[67,77,82.5,77,67];
+/* Phone: pull arcs apart + smaller tiles so 8+/60+ fit in the open heart. */
+const phoneTopY=[4,-6,-14,-6,4],phoneBottomY=[80,90,98,90,80];
+const phoneCardSize=16;
 const angles=[-28,-12,0,12,28,28,12,0,-12,-28];
 const scatter=[[-20,-10,-34],[-15,-18,-18],[0,-32,0],[15,-18,18],[20,-10,34],[-20,14,34],[-14,18,18],[0,30,0],[14,18,-18],[20,14,-34]];
 export const referenceCards=artworks.map((artwork,index)=>({
@@ -27,6 +31,15 @@ export const referenceCards=artworks.map((artwork,index)=>({
  size:23.5,angle:angles[index],order:entryOrder.indexOf(index),
  scatter:{x:scatter[index][0],y:scatter[index][1],rotate:scatter[index][2]},
 }));
+
+function withPhoneGeometry(cards){
+ if(!matchPhone())return cards;
+ return cards.map((card,index)=>({
+  ...card,
+  size:phoneCardSize,
+  top:expand((index<5?phoneTopY:phoneBottomY)[index%5]),
+ }));
+}
 
 // 中央文案可独立编辑，不与卡片图片合并。
 export const aboutCopy={
@@ -62,9 +75,9 @@ export function resolveReferenceCards(){
   const cms=typeof window!=='undefined'?window.__MARVLORE_ABOUT__:null;
   if(Array.isArray(cms?.collage))collage=cms.collage;
  }catch{}
- if(!collage.length)return referenceCards;
+ if(!collage.length)return withPhoneGeometry(referenceCards);
  const bySlot=new Map(collage.map(item=>[Number(item.slotIndex),item]));
- return referenceCards.map((card,index)=>{
+ return withPhoneGeometry(referenceCards.map((card,index)=>{
   const hit=bySlot.get(index);
   if(!hit)return card;
   return {
@@ -73,5 +86,5 @@ export function resolveReferenceCards(){
    alt:hit.alt||card.alt,
    focus:hit.focus||card.focus,
   };
- });
+ }));
 }
