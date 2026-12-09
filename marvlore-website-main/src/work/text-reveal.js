@@ -1,6 +1,7 @@
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {SplitText} from 'gsap/SplitText';
+import {safeScrollTriggerRefresh} from '../about/safe-scroll-trigger.js';
 import './text-reveal.css';
 
 gsap.registerPlugin(ScrollTrigger,SplitText);
@@ -19,7 +20,7 @@ export function mountSectionTextReveal({rootSelector='#work',textSelector='.work
    const element=split.elements[0],width=element.clientWidth;
    if(element.getClientRects().length&&Math.abs(width-(widths.get(element)??-1))>.5)split.split();
   });
-  ScrollTrigger.refresh();
+  safeScrollTriggerRefresh();
  }
  document.fonts.ready.then(()=>{
   if(!live)return;
@@ -40,7 +41,7 @@ export function mountSectionTextReveal({rootSelector='#work',textSelector='.work
     });
     splits.push(split);
    });
-   ScrollTrigger.refresh();
+   safeScrollTriggerRefresh();
    return ()=>{splits.splice(0).forEach(split=>split.revert());};
   });
  });

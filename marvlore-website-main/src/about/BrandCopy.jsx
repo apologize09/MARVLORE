@@ -1,8 +1,8 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import ScrollReveal from './ScrollReveal.jsx';
 import {resolveAboutCopy} from './reference-data.js';
 import {copyRevealRange} from './copy-reveal-range.js';
+import {safeScrollTriggerRefresh} from './safe-scroll-trigger.js';
 import {matchPhone} from '../../dist/breakpoints.js';
 
 export default function BrandCopy({started}){
@@ -16,7 +16,7 @@ export default function BrandCopy({started}){
   return {start:()=>range().start,end:()=>range().end};
  }),[count]);
  useEffect(()=>{
-  let live=true;document.fonts?.ready.then(()=>{if(live)ScrollTrigger.refresh();});
+  let live=true;document.fonts?.ready.then(()=>{if(live)safeScrollTriggerRefresh();});
   const resize=()=>{
    const mobile=matchPhone();
    setRiseDistance(Math.max(mobile?64:120,Math.min(mobile?140:240,innerHeight*(mobile?.12:.22))));
