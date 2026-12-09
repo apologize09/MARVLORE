@@ -43,7 +43,7 @@ function ReferenceCollage(){
  return <div ref={root} className="reference-section" data-entry-run={entry.run} data-entry-state={reduced?'static':!started?'waiting':complete?'complete':'entering'}>
   <div className="reference-viewport">
    <div className="reference-square" onPointerEnter={()=>setSpread(true)} onPointerLeave={()=>{setSpread(false);setFocused(null);}}>
-    <motion.div key={`entry-${entry.run}`} className="reference-ring" initial={reduced?false:RING_START}
+    <motion.div className="reference-ring" initial={reduced?false:RING_START}
      animate={started?RING_END:RING_START} onAnimationComplete={()=>{if(started)setComplete(true);}}
      transition={reduced?{duration:0}:{opacity:{duration:.65,delay:started?referenceEntryDelay:0,ease:'easeOut'},x:{duration:1.1,delay:started?referenceEntryDelay:0,ease:[.16,1,.3,1]},y:{duration:1.1,delay:started?referenceEntryDelay:0,ease:[.16,1,.3,1]},scale:{duration:5.8,delay:started?referenceEntryDelay:0,ease:[.16,1,.3,1]},rotate:{duration:4.4,delay:started?referenceEntryDelay:0,ease:[.16,1,.3,1]},filter:{duration:1.2,delay:started?referenceEntryDelay:0,ease:'easeOut'}}}>
      {referenceCards.map((card,index)=>{

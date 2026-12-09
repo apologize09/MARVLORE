@@ -4,6 +4,7 @@ import {flushSync} from 'react-dom';
 import {servicesTitleFrame,servicesListFrame,SERVICES_LIST_START} from './title-motion.js';
 import {serviceItems as staticServiceItems} from './items.js';
 import {phoneMediaQuery,matchFinePointer} from '../../dist/breakpoints.js';
+import {resolveServiceActiveIndex,shouldClearAutoIndex} from './preview-active.js';
 import './experience.css';
 
 const clamp=value=>Math.max(0,Math.min(1,value));
@@ -20,7 +21,7 @@ function resolveServiceItems(){
  return staticServiceItems;
 }
 
-function ServiceDirectory({canAutoplay=false,items=staticServiceItems}){
+function ServiceDirectory({canAutoplay=false,freezeOffscreen=false,items=staticServiceItems}){
  const [hovered,setHovered]=useState(null),[focused,setFocused]=useState(null);
  const [autoIndex,setAutoIndex]=useState(null),[pageVisible,setPageVisible]=useState(()=>!document.hidden);
  const [leaving,setLeaving]=useState([]),previousActive=useRef(null);
@@ -31,7 +32,10 @@ function ServiceDirectory({canAutoplay=false,items=staticServiceItems}){
   return ()=>document.removeEventListener('visibilitychange',update);
  },[]);
  useEffect(()=>{
-  if(!canAutoplay){setAutoIndex(null);return;}
+  // Desktop dismisses the overlay when autoplay stops. Mobile freezes the last
+  // expanded row so #services height stays stable while scrolling About.
+  if(shouldClearAutoIndex(canAutoplay,freezeOffscreen)){setAutoIndex(null);return;}
+  if(!canAutoplay)return;
   if(!pageVisible||hovered!==null||focused!==null)return;
   let cancelled=false;
   const timer=setTimeout(async()=>{
@@ -41,8 +45,8 @@ function ServiceDirectory({canAutoplay=false,items=staticServiceItems}){
    if(!cancelled)setAutoIndex(next);
   },autoIndex===null?280:2600);
   return ()=>{cancelled=true;clearTimeout(timer);};
- },[canAutoplay,pageVisible,hovered,focused,autoIndex,items.length]);
- const active=hovered??focused??(canAutoplay&&pageVisible?autoIndex:null);
+ },[canAutoplay,freezeOffscreen,pageVisible,hovered,focused,autoIndex,items.length]);
+ const active=resolveServiceActiveIndex({hovered,focused,autoIndex,canAutoplay,pageVisible,freezeOffscreen});
  useLayoutEffect(()=>{
   const previous=previousActive.current;previousActive.current=active;
   setLeaving(indices=>{
@@ -84,14 +88,20 @@ export function mountServices(){
  const stage=section.querySelector('.services-stage'),title=section.querySelector('#services-title'),directory=section.querySelector('#services-directory');
  const directoryRoot=createRoot(directory);
  let autoplayReady=false;
+ const freezeOffscreen=()=>mobileLayout.matches&&!reduced.matches;
+ let freezeReady=freezeOffscreen();
+ const paintDirectory=(ready=autoplayReady,freeze=freezeReady)=>{
+  directoryRoot.render(<ServiceDirectory canAutoplay={ready} freezeOffscreen={freeze} items={items}/>);
+ };
  const setAutoplayReady=ready=>{
-  if(ready===autoplayReady)return;
-  autoplayReady=ready;
-  directoryRoot.render(<ServiceDirectory canAutoplay={ready} items={items}/>);
+  const freeze=freezeOffscreen();
+  if(ready===autoplayReady&&freeze===freezeReady)return;
+  autoplayReady=ready;freezeReady=freeze;
+  paintDirectory(ready,freeze);
  };
  flushSync(()=>{
   createRoot(title).render(<div className="services-title-inner"><h2 className="services-heading services-exit-line"><span className="scroll-reveal-text">What We Can</span></h2><h2 className="services-heading services-exit-line"><span className="scroll-reveal-text">Do For You</span></h2><h2 className="services-subheading services-exit-line"><span className="scroll-reveal-text">我们能为你做什么</span></h2></div>);
-  directoryRoot.render(<ServiceDirectory items={items}/>);
+  paintDirectory(false,freezeReady);
  });
  const lines=[...title.querySelectorAll('.services-exit-line')],entries=[...directory.querySelectorAll('[data-service-enter]')];
  let metrics=[],scrollRaf=0;

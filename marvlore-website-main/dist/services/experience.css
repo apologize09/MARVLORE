@@ -52,6 +52,12 @@
   #services.services-mobile {
     height: auto;
     min-height: 0;
+    /* Expanding preview changes height; disable anchoring so About is not yanked. */
+    overflow-anchor: none;
+  }
+  #services .services-list,
+  #services.services-mobile .services-list {
+    overflow-anchor: none;
   }
   #services .services-stage,
   #services.services-mobile .services-stage {
