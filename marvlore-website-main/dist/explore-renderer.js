@@ -1,5 +1,5 @@
 import {makeFlight,flightPose,sheetVertex,RELEASE_INTERVAL,clamp} from './explore-flight.js?v=3f22c35be3';
-import {createDirectWall} from './explore-direct-wall.js?v=86b947246b';
+import {createDirectWall} from './explore-direct-wall.js?v=fd142c9569';
 import {createGaussianBuilder,gaussianSigmas} from './explore-gaussian.js?v=a25cf4c57b';
 import {wallToneProgress,pickWallCard,wallToneFragment} from './wall-tone.js?v=69c5e58aa8';
 import {coverImageScale} from './cover-framing.js?v=4d498fdbae';
@@ -173,7 +173,9 @@ export async function createExploreRenderer(canvas,cards){
   function resize(w,h){
     if(width===w&&height===h&&assembly)return;
     width=w;height=h;cache.clear();offsets.clear();assembly=null;
-    const ratio=Math.min(devicePixelRatio||1,1.5);
+    // Phone: cap DPR harder to cut fill-rate / GPU stalls during wall morph.
+    const phone=typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches;
+    const ratio=Math.min(devicePixelRatio||1,phone?1.25:1.5);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
     gl.viewport(0,0,canvas.width,canvas.height);
   }

@@ -45,7 +45,9 @@
   .orbit-playback,
   .orbit-replay,
   #contact .contact-copy,
-  #contact .contact-back-top {
+  #contact .contact-back-top,
+  #contact .contact-value-link,
+  #contact .contact-value-text {
     min-height: var(--hit-min, 44px);
   }
   .gallery-media-button,

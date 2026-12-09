@@ -31,7 +31,8 @@ export const WALL_SCROLL_LINK=2.20;
 export const WALL_LAND_END=.96;
 // Phone sticky travel is short (~1.3–1.5svh); finish the wall while still pinned.
 export function wallScrollBounds(mobile=matchPhone()){
- if(mobile)return {start:.32,end:1.05,link:1.18};
+ // Phone: start morph sooner so Explore doesn’t linger on dim floating text.
+ if(mobile)return {start:.18,end:.92,link:1.05};
  return {start:WALL_SCROLL_START,end:WALL_SCROLL_END,link:WALL_SCROLL_LINK};
 }
 export const directWallProgress=(distance,mobile)=>{

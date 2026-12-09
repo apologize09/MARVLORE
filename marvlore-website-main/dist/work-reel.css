@@ -3,7 +3,16 @@
 #work.work-reel .work-heading{padding:0 5vw;margin:0 0 clamp(32px,4svh,48px);text-align:center;}
 #work .work-heading h2{padding-top:24px;font:400 clamp(42px,4.2vw,76px)/1.08 var(--font-sans);letter-spacing:-.055em;}
 #work .work-heading p{font:400 clamp(12px,.85vw,16px)/1.65 var(--font-sans);color:#8c8c91;margin-top:20px;}
-#work.work-reel .work-categories{margin:0 auto clamp(32px,4svh,48px);}
+#work.work-reel .work-categories{margin:0 auto clamp(32px,4svh,48px);max-width:min(94vw,100%);}
+@media (max-width:760px){
+ #work.work-reel .work-categories{
+  width:min(94vw,100%);
+  max-width:min(94vw,100%);
+  justify-content:flex-start;
+  padding-inline:6px;
+ }
+ #work .work-heading p{font-size:clamp(12px,3.4vw,15px);color:#a0a0a6;}
+}
 #work.work-reel .elastic-reel{width:min(94vw,1840px);margin:auto;}
 .elastic-reel-stage{width:100%;height:clamp(320px,50svh,620px);position:relative;touch-action:pan-y pinch-zoom;}
 .elastic-reel-track{position:absolute;inset:0;isolation:isolate;}

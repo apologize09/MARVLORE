@@ -17,7 +17,7 @@
 #contact .contact-label-emphasis i{position:absolute;left:0;top:.65em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:0;transform:scale(.4);transition:opacity .25s,transform .4s cubic-bezier(.22,1,.36,1);}
 #contact .contact-label-emphasis>span{display:block;padding-left:14px;font-size:clamp(12px,.87vw,17px);opacity:0;transform:translate3d(0,12px,0);transition:opacity .3s,transform .5s cubic-bezier(.22,1,.36,1);}
 #contact .contact-information dd{min-width:0;margin:0;font-size:clamp(17px,1.16vw,22px);line-height:1.35;letter-spacing:-.025em;color:#85858c;}
-#contact .contact-value-link,#contact .contact-value-text{display:block;position:relative;max-width:100%;min-height:40px;white-space:nowrap;transition:color .2s;}
+#contact .contact-value-link,#contact .contact-value-text{display:flex;align-items:center;position:relative;max-width:100%;min-height:var(--hit-min,44px);white-space:nowrap;transition:color .2s;}
 #contact .contact-value-main{display:block;transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .28s ease;}
 #contact .contact-value-large{position:absolute;inset:-8px 0 auto;height:54px;overflow:hidden;pointer-events:none;user-select:none;}
 #contact .contact-value-large>span{display:block;padding-top:5px;font:300 clamp(26px,2.15vw,40px)/1.2 var(--font-heading);letter-spacing:-.025em;opacity:0;transform:translate3d(0,110%,0);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .28s ease;color:#f5f5f3;}
@@ -43,12 +43,12 @@
 #contact .contact-value-link::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,1,.36,1);}
 #contact .contact-value-link:focus-visible{color:#f5f5f3;}
 #contact .contact-value-link:focus-visible::after{transform:scaleX(1);}
-#contact .contact-copy{display:flex;align-items:center;gap:6px;min-height:32px;margin-top:7px;padding:5px 0;border:0;border-radius:0;background:none;box-shadow:none;color:#696971;font-family:var(--font-sans);font-size:11px;line-height:1.5;cursor:pointer;transition:color .2s;}
+#contact .contact-copy{display:inline-flex;align-items:center;gap:6px;min-height:var(--hit-min,44px);min-width:var(--hit-min,44px);margin-top:4px;padding:10px 0;border:0;border-radius:0;background:none;box-shadow:none;color:#696971;font-family:var(--font-sans);font-size:12px;line-height:1.5;cursor:pointer;transition:color .2s;}
 #contact .contact-copy.is-copied{color:#e9e9ec;}
 #contact .contact-copy-check{width:14px;height:14px;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s;}
 #contact .contact-copy.is-copied .contact-copy-check{opacity:1;transform:scale(1);}
 #contact .contact-footnote{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:0;padding-top:clamp(52px,8svh,80px);font-size:10px;line-height:1.5;letter-spacing:.025em;color:#5f5f67;}
-#contact .contact-back-top{display:inline-flex;align-items:center;gap:12px;min-height:30px;color:#85858d;transition:color .2s;}
+#contact .contact-back-top{display:inline-flex;align-items:center;gap:12px;min-height:var(--hit-min,44px);color:#85858d;transition:color .2s;}
 #contact a:focus-visible,#contact button:focus-visible{outline:1px solid #d1d1d6;outline-offset:6px;}
 #contact [data-contact-motion]{display:block;transition:opacity .12s linear,filter .12s linear,transform .12s ease-out;}
 #contact .contact-back-top[data-contact-motion]{display:inline-flex;}
@@ -83,7 +83,9 @@
   #contact .contact-value-text {
     white-space: normal;
     overflow-wrap: anywhere;
-    min-height: 0;
+    min-height: var(--hit-min, 44px);
+    display: flex;
+    align-items: center;
   }
   /* Hover-swap type is desktop-only; keep primary label/value readable on touch. */
   #contact .contact-label-emphasis,

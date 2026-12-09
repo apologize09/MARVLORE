@@ -23,14 +23,25 @@ test('sheets unfold into view one by one without a populated first frame or a lo
 });
 
 test('background arrives before pinning and uses the same opacity when scrolling back',()=>{
- assert.equal(exploreBackgroundVisibility(-1),0);
- assert.ok(exploreBackgroundVisibility(-.3)>.2);
- assert.ok(exploreBackgroundVisibility(0)>.95);
- assert.equal(exploreBackgroundVisibility(.1),1);
+ assert.equal(exploreBackgroundVisibility(-1,false),0);
+ assert.ok(exploreBackgroundVisibility(-.3,false)>.2);
+ assert.ok(exploreBackgroundVisibility(0,false)>.95);
+ assert.equal(exploreBackgroundVisibility(.1,false),1);
  const positions=[-.5,-.3,-.1,0,.1];
- const forward=positions.map(exploreBackgroundVisibility);
- assert.deepEqual([...positions].reverse().map(exploreBackgroundVisibility).reverse(),forward);
+ const forward=positions.map(d=>exploreBackgroundVisibility(d,false));
+ assert.deepEqual([...positions].reverse().map(d=>exploreBackgroundVisibility(d,false)).reverse(),forward);
  assert.ok(forward.every((value,index)=>index===0||value>=forward[index-1]));
+});
+
+test('phone background and copy entry finish earlier than desktop',async()=>{
+ const {exploreCopyEntry,exploreIntroScrollWindow}=await import('../dist/explore-entry.js');
+ assert.ok(exploreBackgroundVisibility(-.4,true)>exploreBackgroundVisibility(-.4,false));
+ assert.ok(exploreCopyEntry(0,true)>exploreCopyEntry(0,false));
+ assert.equal(exploreCopyEntry(0,true),1);
+ const phone=exploreIntroScrollWindow(844,844,true);
+ const desktop=exploreIntroScrollWindow(900,900,false);
+ assert.ok(phone.start/844>desktop.start/900);
+ assert.ok(phone.end/844<desktop.end/900);
 });
 
 test('pre-roll happens once and the captured flight clock resumes continuously after returning',()=>{

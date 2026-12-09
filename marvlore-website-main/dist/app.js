@@ -1,4 +1,4 @@
-import { Hero,Services,About,Work,Explore,Portal,Awards,Contact } from './components.js?v=a9473d10df';
+import { Hero,Services,About,Work,Explore,Portal,Awards,Contact } from './components.js?v=839ef7bfde';
 import { bootWorkBundle,getProjects,getWorkReelItems,getAwards,getWorkPage,getBundleLocale,getHeroProjects,getContact } from './cms/work-runtime.js?v=9ced1b3bd7';
 import { getCmsConfig } from './cms/config.js?v=570e58cba8';
 import { applyDocumentLang } from './cms/locale.js?v=654d705d77';
@@ -401,7 +401,7 @@ async function start(){
 
   if(cms.enabled && !mounted.cacheSync){
    mounted.cacheSync=true;
-   const {mountWorkCacheSync}=await import('./cms/work-cache-sync.js?v=8888eb175a');
+   const {mountWorkCacheSync}=await import('./cms/work-cache-sync.js?v=3c494a1835');
    mountWorkCacheSync({
     onInvalidate:()=>{
      console.info('[cms] work cache invalidated; reloading');
@@ -466,7 +466,7 @@ async function start(){
    import('./about/reference.js?v=b0c4952e93'),
    import('./work-interactions.js?v=bc4c7a3fe7'),
    import('./work-entrance.js?v=70df8c2b46'),
-   import('./work-reel.js?v=69584e8a45'),
+   import('./work-reel.js?v=392fce6497'),
    import('./cms/work-filter-mount.js?v=b084fc24c5'),
   ]);
   workTextReveal=mountWorkTextReveal();
@@ -482,7 +482,7 @@ async function start(){
   if(mounted.explore)return;
   mounted.explore=true;
   activateSectionCss('explore');
-  const {mountExploreScene}=await import('./explore-scene.js?v=8576ac6d6a');
+  const {mountExploreScene}=await import('./explore-scene.js?v=015f99e96b');
   mountExploreScene();
  }
 
