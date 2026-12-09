@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T02:30:47.003Z",
+  "generatedAt": "2026-12-09T02:44:59.094Z",
   "hashLength": 10,
   "assets": {
     "about/reference.css": "09115126fe",
@@ -8,7 +8,7 @@
     "about-cards.js": "9850e4be8e",
     "about-experience.js": "df70632841",
     "about-motion-model.js": "9c1e646b9b",
-    "app.js": "1bf16596f3",
+    "app.js": "6c05e3fcd4",
     "assets/about-arc-bottom.webp": "82760c4116",
     "assets/about-arc-top.webp": "6b2d982b8f",
     "assets/about-white/daily-mark.webp": "6a65d470ab",
@@ -237,8 +237,9 @@
     "work-listing.js": "e03d0a9710",
     "work-navigation.js": "e19c53c60c",
     "work-reel-data.js": "f80cf439f9",
-    "work-reel.css": "37e6325ace",
-    "work-reel.js": "392fce6497",
+    "work-reel-phone.js": "28300ff687",
+    "work-reel.css": "a793ee2414",
+    "work-reel.js": "188215223d",
     "work-route.js": "4591b22067"
   }
 }

@@ -3,6 +3,8 @@ import {createWorkNavigation} from './work-navigation.js?v=e19c53c60c';
 import {stepSpring,reducedMotion,clamp} from './motion.js?v=53e5c054f1';
 import {cardCornerRadius} from './card-shape.js?v=dc5814bef2';
 import {getWorkReelItems,getWorkReelOptions} from './cms/work-runtime.js?v=9ced1b3bd7';
+import {phoneMediaQuery,matchFinePointer} from './breakpoints.js?v=7ad8e9e2a8';
+import {phoneReelLimit,phoneReelMetrics,phoneReelClosedWidth,phoneReelOpenNeighbors,phoneReelSubtitle} from './work-reel-phone.js?v=28300ff687';
 
 // Independent photo-reel implementation. Pointer-distance magnification follows
 // the open-source Dock pattern: https://github.com/ibelick/motion-primitives
@@ -12,6 +14,8 @@ export function mountWorkReel(){
  const options=getWorkReelOptions();
  const root=document.querySelector('#work'),stage=root?.querySelector('.elastic-reel-stage');
  if(!stage)return;
+ const phoneLayout=phoneMediaQuery();
+ const isPhone=()=>phoneLayout.matches;
  const overview=root.querySelector('#work-overview'),reel=root.querySelector('.elastic-reel');
  const track=stage.querySelector('.elastic-reel-track'),buttons=[...track.children];
  const categories=[...root.querySelectorAll('[data-work-category]')];
@@ -44,12 +48,14 @@ export function mountWorkReel(){
  const maxVisible=Math.max(1,Math.floor(options.maxVisible??8));
  let pool=items.map((_,index)=>index),limit=Math.min(pool.length,maxVisible);
  let start=0,visible=[];
+ function syncPhoneFlag(){root.dataset.phoneReel=isPhone()?'1':'0';}
  function updateWindow(){
-  limit=Math.min(pool.length,maxVisible);
+  limit=isPhone()?phoneReelLimit(pool.length,maxVisible):Math.min(pool.length,maxVisible);
   visible=Array.from({length:limit},(_,slot)=>pool[(start+slot)%pool.length]);
   buttons.forEach((button,index)=>{button.hidden=!visible.includes(index);});
   previous.disabled=next.disabled=pool.length<2;
   range.textContent='共 '+pool.length+' 个作品，当前从第 '+(start+1)+' 个开始显示 '+limit+' 个，可使用左右箭头浏览。';
+  syncPhoneFlag();
   syncVideos();
  }
  function ensureVisible(index){if(!visible.includes(index)){start=pool.indexOf(index);updateWindow();}}
@@ -87,7 +93,7 @@ export function mountWorkReel(){
  function caption(index){
   const p=items[index];
   title.textContent=titleCase(p?.title??'精选作品');
-  subtitle.textContent=p?.subtitle??'移过展开 · 点击放大';
+  subtitle.textContent=isPhone()?phoneReelSubtitle():(p?.subtitle??'移过展开 · 点击放大');
   counter.textContent=index<0?String(start+1).padStart(2,'0')+' — '+String(pool.length).padStart(2,'0'):String(pool.indexOf(index)+1).padStart(2,'0')+' / '+String(pool.length).padStart(2,'0');
   detail.hidden=opened<0;collapse.hidden=opened<0;
   if(opened>=0){detail.href='#case/'+items[opened].id;detail.setAttribute('aria-label','查看完整项目：'+items[opened].title);}
@@ -101,36 +107,56 @@ export function mountWorkReel(){
    button.classList.toggle('is-open',i===opened);
   });
   root.dataset.reelOpen=String(opened>=0);
+  syncPhoneFlag();
  }
  function layout(weights=null,jump=false){
   if(!width)return;
-  const restHeight=height*.86,openHeight=height*.96,count=visible.length;
+  const phone=isPhone();
+  const restHeight=height*(phone?.9:.86),openHeight=height*(phone?.94:.96);
+  const row=phone&&opened>=0?phoneReelOpenNeighbors(pool,opened):visible;
+  const count=row.length;
   let widths,heights;
   if(opened>=0){
-   const closed=Math.min(bar*.58,width*.038,64);
+   const closed=phone?phoneReelClosedWidth(width,bar):Math.min(bar*.58,width*.038,64);
    const available=width-(count-1)*closed-gap*(count-1);
    const openWidth=Math.min(available,openHeight*items[opened].aspect);
-   widths=visible.map(i=>i===opened?openWidth:closed);
-   heights=visible.map(i=>i===opened?openWidth/items[i].aspect:restHeight*.86);
+   widths=row.map(i=>i===opened?openWidth:closed);
+   heights=row.map(i=>i===opened?openWidth/items[i].aspect:restHeight*(phone?.88:.86));
   }else{
    const focusSlot=visible.indexOf(focused);
    const influence=visible.map((index,slot)=>weights?.[index]??(index===focused?1:focusSlot>=0?Math.max(0,1-Math.abs(slot-focusSlot)/2.1):0));
-   widths=influence.map(weight=>bar*(1+(options.magnify-1)*weight));
-   heights=influence.map(weight=>restHeight*(1+.16*weight));
+   const magnify=phone?Math.min(options.magnify,1.85):options.magnify;
+   widths=influence.map(weight=>bar*(1+(magnify-1)*weight));
+   heights=influence.map(weight=>restHeight*(1+(phone?.12:.16)*weight));
    const total=widths.reduce((a,b)=>a+b,0)+gap*(count-1);
    if(total>width){const scale=(width-gap*(count-1))/(total-gap*(count-1));widths=widths.map(w=>w*scale);}
   }
-  const total=widths.reduce((a,b)=>a+b,0)+gap*(count-1);
+  const total=widths.reduce((a,b)=>a+b,0)+gap*(Math.max(0,count-1));
   let x=(width-total)/2;
-  visible.forEach((index,slot)=>{
-   states[index].target={x,w:widths[slot],h:heights[slot],dim:opened<0?1:index===opened?1:.36};
+  const placed=new Set();
+  row.forEach((index,slot)=>{
+   states[index].target={x,w:widths[slot],h:heights[slot],dim:opened<0?1:index===opened?1:.45};
+   placed.add(index);
    x+=widths[slot]+gap;
+  });
+  states.forEach((state,index)=>{
+   if(placed.has(index))return;
+   state.target={x:width+32,w:1,h:1,dim:0};
   });
   animate(jump);
  }
  function measure(){
-  width=stage.clientWidth;height=stage.clientHeight;if(!width||!height)return;gap=Math.min(options.gap,width*.01);
-  bar=Math.min(options.barWidth,width*.105,(width-gap*(limit-1))/limit);
+  width=stage.clientWidth;height=stage.clientHeight;if(!width||!height)return;
+  syncPhoneFlag();
+  const nextLimit=isPhone()?phoneReelLimit(pool.length,maxVisible):Math.min(pool.length,maxVisible);
+  if(nextLimit!==limit)updateWindow();
+  if(isPhone()){
+   const metrics=phoneReelMetrics(width,limit,options.gap);
+   gap=metrics.gap;bar=metrics.bar;
+  }else{
+   gap=Math.min(options.gap,width*.01);
+   bar=Math.min(options.barWidth,width*.105,(width-gap*(limit-1))/limit);
+  }
   layout(null,!ready);ready=true;
  }
  function setCategory(id){
@@ -155,18 +181,26 @@ export function mountWorkReel(){
   window.dispatchEvent(new CustomEvent('marvlore:open-work',{detail:{id:items[opened].id,source:buttons[opened]}}));
  }
  stage.addEventListener('pointermove',event=>{
+  // Phone keeps accordion via tap; skip hover-dock to avoid sticky magnify.
+  if(isPhone()){
+   if(drag&&event.pointerId===drag.id){
+    const dx=event.clientX-drag.x;
+    if(Math.abs(dx)>6){drag.moved=true;stage.setPointerCapture(event.pointerId);}
+   }
+   return;
+  }
   if(drag&&event.pointerId===drag.id){
    const dx=event.clientX-drag.x;
    if(Math.abs(dx)>6){drag.moved=true;stage.setPointerCapture(event.pointerId);}
    if(drag.moved&&opened<0)point(event);
-  }else point(event);
+  }else if(matchFinePointer())point(event);
  });
- stage.addEventListener('pointerleave',()=>{if(opened<0&&!drag){hovered=-1;caption(focused);layout();}});
+ stage.addEventListener('pointerleave',()=>{if(isPhone()||opened>=0||drag)return;hovered=-1;caption(focused);layout();});
  stage.addEventListener('pointerdown',event=>{if(event.button!==0)return;drag={id:event.pointerId,x:event.clientX,moved:false};});
  function release(event){
   if(!drag||event.pointerId!==drag.id)return;
   const dx=event.clientX-drag.x,moved=drag.moved;drag=null;
-  if(moved){suppressClick=true;setTimeout(()=>{suppressClick=false;},0);if(Math.abs(dx)>40)shift(dx<0?1:-1);}
+  if(moved){suppressClick=true;setTimeout(()=>{suppressClick=false;},0);if(Math.abs(dx)>(isPhone()?28:40))shift(dx<0?1:-1);}
  }
  stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',()=>{drag=null;});
  buttons.forEach((button,index)=>{
@@ -273,5 +307,6 @@ export function mountWorkReel(){
  window.addEventListener('marvlore:work-filter',onWorkFilter);
  const observer=new ResizeObserver(measure);observer.observe(stage);measure();caption(-1);
  reducedMotion.addEventListener('change',()=>{layout(null,true);syncVideos();});
+ phoneLayout.addEventListener('change',()=>{updateWindow();measure();layout(null,true);});
  return {open,close,shift,showOverview,showCategory,destroy(){stop();observer.disconnect();mediaObserver.disconnect();videos.forEach(video=>video.pause());window.removeEventListener('marvlore:gallery-state',onGallery);window.removeEventListener('marvlore:work-filter',onWorkFilter);document.removeEventListener('visibilitychange',syncVideos);}};
 }

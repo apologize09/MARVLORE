@@ -466,7 +466,7 @@ async function start(){
    import('./about/reference.js?v=77df302fcb'),
    import('./work-interactions.js?v=bc4c7a3fe7'),
    import('./work-entrance.js?v=70df8c2b46'),
-   import('./work-reel.js?v=392fce6497'),
+   import('./work-reel.js?v=188215223d'),
    import('./cms/work-filter-mount.js?v=b084fc24c5'),
   ]);
   workTextReveal=mountWorkTextReveal();
