@@ -1,5 +1,5 @@
-.about.reference-about { width:100%;max-width:none;padding:clamp(120px,16svh,200px) 0 0;background:#000;overflow:clip; }
-.reference-section { --reference-size:min(990.15px,70vw);--reference-lead:max(160px,calc(var(--reference-size) * .72 - 50svh + 96px));position:relative;width:100%;padding-top:var(--reference-lead);color:#fff; }
+.about.reference-about { width:100%;max-width:none;padding:clamp(120px,16svh,200px) 0 0;background:#000;overflow:clip;overflow-anchor:none; }
+.reference-section { --reference-size:min(990.15px,70vw);--reference-lead:max(160px,calc(var(--reference-size) * .72 - 50svh + 96px));position:relative;width:100%;padding-top:var(--reference-lead);color:#fff;overflow-anchor:none; }
 .reference-viewport { position:relative;height:100svh;min-height:640px; }
 .reference-square { position:absolute;left:50%;top:50%;width:var(--reference-size);height:var(--reference-size);translate:-50% -50%; }
 .reference-ring { position:absolute;inset:0;scale:1.12; }
@@ -23,18 +23,20 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
 /* Mobile plan A: intro above ring; open ring heart; no dimming mask; stats clear of tiles. */
 @media (max-width: 760px) {
   .about.reference-about {
-    padding: clamp(64px, 9svh, 96px) 0 0;
+    /* Tighter join with Services — keep clear of the fixed header only. */
+    padding: clamp(36px, 5svh, 56px) 0 0;
   }
   .reference-section {
     /* Smaller ring so more of each tile stays on-screen; hole still fits stats. */
     --reference-size: min(96vw, 372px);
-    --reference-lead: max(12px, calc(var(--reference-size) * .1 - 8svh + 12px));
-    /* Pull the ring up so the intro–ring gap isn’t a dead band. */
-    --reference-ring-top: 48%;
+    --reference-lead: 0px;
+    /* Absolute centre below the intro; tall enough that bottom tiles aren’t clipped. */
+    --reference-ring-top: clamp(268px, 38svh, 320px);
   }
   .reference-viewport {
     min-height: 0;
-    height: 100svh;
+    /* ~0.58*size clears the lower arc; was 100svh and left a half-screen void. */
+    height: calc(var(--reference-ring-top) + (var(--reference-size) * .58) + 36px);
   }
   .reference-square {
     left: 0;
@@ -109,11 +111,17 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     text-align: center;
     gap: clamp(22px, 4.2svh, 34px);
     opacity: 0;
-    transition: opacity .45s ease;
+    transition: opacity .35s ease;
+  }
+  /* Numbers live in the ring hole — fade in as cards assemble, not after the ~6s settle. */
+  .reference-section[data-entry-state="entering"] .reference-stats {
+    opacity: 1;
+    transition-delay: .9s;
   }
   .reference-section[data-entry-state="complete"] .reference-stats,
   .reference-section[data-entry-state="static"] .reference-stats {
     opacity: 1;
+    transition-delay: 0s;
   }
   .reference-stat {
     margin-top: 0;
@@ -133,6 +141,6 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     box-shadow: none;
   }
   .reference-tail {
-    height: max(40px, calc(var(--reference-size) * .18 - 12svh + 24px));
+    height: 8px;
   }
 }
