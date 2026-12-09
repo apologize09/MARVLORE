@@ -23,18 +23,20 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
 /* Mobile plan A: intro above ring; open ring heart; no dimming mask; stats clear of tiles. */
 @media (max-width: 760px) {
   .about.reference-about {
-    padding: clamp(64px, 9svh, 96px) 0 0;
+    /* Tighter join with Services — keep clear of the fixed header only. */
+    padding: clamp(36px, 5svh, 56px) 0 0;
   }
   .reference-section {
     /* Smaller ring so more of each tile stays on-screen; hole still fits stats. */
     --reference-size: min(96vw, 372px);
-    --reference-lead: max(12px, calc(var(--reference-size) * .1 - 8svh + 12px));
-    /* Pull the ring up so the intro–ring gap isn’t a dead band. */
-    --reference-ring-top: 48%;
+    --reference-lead: 0px;
+    /* Absolute centre below the intro; tall enough that bottom tiles aren’t clipped. */
+    --reference-ring-top: clamp(268px, 38svh, 320px);
   }
   .reference-viewport {
     min-height: 0;
-    height: 100svh;
+    /* ~0.58*size clears the lower arc; was 100svh and left a half-screen void. */
+    height: calc(var(--reference-ring-top) + (var(--reference-size) * .58) + 36px);
   }
   .reference-square {
     left: 0;
@@ -139,6 +141,6 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     box-shadow: none;
   }
   .reference-tail {
-    height: max(40px, calc(var(--reference-size) * .18 - 12svh + 24px));
+    height: 8px;
   }
 }

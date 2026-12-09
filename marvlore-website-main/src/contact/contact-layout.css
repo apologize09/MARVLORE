@@ -58,11 +58,12 @@
 /* Mobile: single column; keep emails/phones fully visible (no nowrap clip). */
 @media (max-width: 760px) {
   #contact.contact-colophon {
-    padding: clamp(96px, 12svh, 140px) clamp(20px, 5vw, 28px) 24px;
+    min-height: 0;
+    padding: clamp(56px, 7svh, 80px) clamp(20px, 5vw, 28px) 24px;
   }
   #contact .contact-columns {
     grid-template-columns: 1fr;
-    gap: clamp(36px, 6svh, 56px);
+    gap: clamp(28px, 4svh, 40px);
   }
   #contact .contact-information {
     align-self: stretch;
@@ -100,5 +101,6 @@
   #contact .contact-footnote {
     flex-wrap: wrap;
     gap: 12px;
+    padding-top: clamp(28px, 4svh, 40px);
   }
 }

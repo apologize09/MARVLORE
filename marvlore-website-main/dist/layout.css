@@ -157,12 +157,12 @@ body > * {
   .contact-mail h3 { font-size: 44px; }
 }
 @media (max-width: 760px) {
-  :root { --page-gutter: 20px; --screen-padding: 56px; --card-gap: 12px; --card-padding: 20px; --card-radius: 24px; --card-height: auto; }
-  .hero { min-height: 72svh; padding-block: 60px; }
+  :root { --page-gutter: 20px; --screen-padding: 36px; --screen-gap: 36px; --card-gap: 12px; --card-padding: 20px; --card-radius: 24px; --card-height: auto; }
+  .hero { min-height: 72svh; padding-block: 48px; }
   .hero h1 { font-size: 8.6vw; }
   .hero-art { margin-top: 32px; }
   .hero-art img { height: auto; }
-  .services { min-height: 0; gap: 72px; padding-block: 40px 72px; }
+  .services { min-height: 0; gap: 40px; padding-block: 28px 40px; }
   .service-tags { gap: 10px; padding: 0; }
   .tag-row { gap: 4px; }
   .tag { height: 8.8vw; font-size: 2.6vw; padding-inline: 1.8vw; }
@@ -178,8 +178,8 @@ body > * {
   .stat { margin-top: 18px; }
   .stat strong { font-size: 44px; }
   .stat p { font-size: 10px; }
-  .work { padding-block: 56px; }
-  .work-heading { margin-bottom: 28px; }
+  .work { padding-block: 36px; }
+  .work-heading { margin-bottom: 20px; }
   .work-heading h2 { font-size: 8vw; }
   .work-heading p { font-size: 11px; }
   .work-card { height: auto; min-height: 0; grid-template-rows: auto auto auto minmax(125px, 1fr) auto; gap: 12px; }
@@ -190,15 +190,15 @@ body > * {
   .work-image { min-height: 125px; border-radius: 14px; }
   .view-work { font-size: 10px; }
   .work-grid:has(.filtered-out) > .work-card:not(.filtered-out) { height: auto; min-height: 360px; }
-  .explore { min-height: 0; padding-block: 80px; }
+  .explore { min-height: 0; padding-block: 48px; }
   .explore-scene { width: 100%; }
   .explore-copy h2 { font-size: 5.2vw; }
   .explore-copy p { font-size: 8px; margin-top: 12px; }
   .dot-arrow { width: 30px; height: 38px; margin-top: 20px; }
   .explore-copy small { font-size: 5px; margin-top: 10px; }
-  .portal { min-height: 0; padding-block: 64px; }
+  .portal { min-height: 0; padding-block: 40px; }
   .portal-visual img { max-height: none; }
-  .awards { min-height: 0; padding-block: 56px 80px; gap: 48px; }
+  .awards { min-height: 0; padding-block: 40px 48px; gap: 32px; }
   .awards-carousel { gap: 12px; }
   .awards-track { gap: 12px; }
   .awards-track img { max-height: none; }
