@@ -29,3 +29,10 @@ test('last line completes while the full copy still fits in desktop view',()=>{
   assert.ok(top>=0);assert.ok(top+440<height);
  }
 });
+
+test('phone finishes ring-hole copy earlier than desktop for the same layout',()=>{
+ const desktop=copyRevealRange(11,12,1800,844,844,false);
+ const phone=copyRevealRange(11,12,1800,844,844,true);
+ assert.ok(phone.end<desktop.end);
+ assert.ok(phone.end-phone.start<desktop.end-desktop.start);
+});

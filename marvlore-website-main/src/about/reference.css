@@ -1,5 +1,5 @@
-.about.reference-about { width:100%;max-width:none;padding:clamp(120px,16svh,200px) 0 0;background:#000;overflow:clip; }
-.reference-section { --reference-size:min(990.15px,70vw);--reference-lead:max(160px,calc(var(--reference-size) * .72 - 50svh + 96px));position:relative;width:100%;padding-top:var(--reference-lead);color:#fff; }
+.about.reference-about { width:100%;max-width:none;padding:clamp(120px,16svh,200px) 0 0;background:#000;overflow:clip;overflow-anchor:none; }
+.reference-section { --reference-size:min(990.15px,70vw);--reference-lead:max(160px,calc(var(--reference-size) * .72 - 50svh + 96px));position:relative;width:100%;padding-top:var(--reference-lead);color:#fff;overflow-anchor:none; }
 .reference-viewport { position:relative;height:100svh;min-height:640px; }
 .reference-square { position:absolute;left:50%;top:50%;width:var(--reference-size);height:var(--reference-size);translate:-50% -50%; }
 .reference-ring { position:absolute;inset:0;scale:1.12; }
@@ -109,11 +109,17 @@ html.reference-collage-active .floating-nav { opacity:0;visibility:hidden;pointe
     text-align: center;
     gap: clamp(22px, 4.2svh, 34px);
     opacity: 0;
-    transition: opacity .45s ease;
+    transition: opacity .35s ease;
+  }
+  /* Numbers live in the ring hole — fade in as cards assemble, not after the ~6s settle. */
+  .reference-section[data-entry-state="entering"] .reference-stats {
+    opacity: 1;
+    transition-delay: .9s;
   }
   .reference-section[data-entry-state="complete"] .reference-stats,
   .reference-section[data-entry-state="static"] .reference-stats {
     opacity: 1;
+    transition-delay: 0s;
   }
   .reference-stat {
     margin-top: 0;

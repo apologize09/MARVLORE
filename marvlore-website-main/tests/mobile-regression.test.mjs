@@ -22,6 +22,7 @@ function collectCssTexts(){
     'src/hero/hero.css',
     'src/navigation/StaggeredMenu.css',
     'src/work/listing.css',
+    'dist/work-reel.css',
   ];
   return files.map(rel=>({rel,text:readFileSync(join(root,rel),'utf8')}));
 }

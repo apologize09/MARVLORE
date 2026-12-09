@@ -15,8 +15,14 @@ export function createWorkNavigation(root){
   const values={x:button.offsetLeft,y:button.offsetTop,width:button.offsetWidth,height:button.offsetHeight};
   if(jump||reduced.matches){pill.style.transform=`translate(${values.x}px,${values.y}px)`;pill.style.width=values.width+'px';pill.style.height=values.height+'px';}
   else selection=animate(pill,values,{type:'spring',bounce:0,duration:.38});
-  // Keep the pressed chip in view when the toolbar scrolls horizontally on phone.
-  try{button.scrollIntoView({inline:'nearest',block:'nearest',behavior:jump||reduced.matches?'instant':'smooth'});}catch{}
+  // Keep the pressed chip in the horizontal toolbar without moving document scroll.
+  // Native scrollIntoView can yank window.scrollY when #work is only partly on screen.
+  try{
+   const left=button.offsetLeft,right=left+button.offsetWidth;
+   const viewLeft=toolbar.scrollLeft,viewRight=viewLeft+toolbar.clientWidth;
+   if(left<viewLeft+6)toolbar.scrollTo({left:Math.max(0,left-10),behavior:jump||reduced.matches?'instant':'smooth'});
+   else if(right>viewRight-6)toolbar.scrollTo({left:right-toolbar.clientWidth+10,behavior:jump||reduced.matches?'instant':'smooth'});
+  }catch{}
  }
  function reveal(){
   reveals.forEach(a=>a.stop());reveals=[];
